@@ -9,7 +9,7 @@ sealed class ExternlIDModel with _$ExternlIDModel {
     @JsonKey(name: 'freebase_mid') String? freebaseMid,
     @JsonKey(name: 'freebase_id') String? freebaseId,
     @JsonKey(name: 'imdb_id') String? imdbId,
-    @JsonKey(name: 'tvrage_id') String? tvrageId,
+    @JsonKey(name: 'tvrage_id') int? tvrageId,
     @JsonKey(name: 'wikidata_id') String? wikidataId,
     @JsonKey(name: 'facebook_id') String? facebookId,
     @JsonKey(name: 'instagram_id') String? instagramId,

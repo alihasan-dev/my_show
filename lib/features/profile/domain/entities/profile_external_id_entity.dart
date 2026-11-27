@@ -3,7 +3,7 @@ class ProfileExternalIdEntity {
   String? freebaseMid;
   String? freebaseId;
   String? imdbId;
-  String? tvrageId;
+  int? tvrageId;
   String? wikidataId;
   String? facebookId;
   String? instagramId;
@@ -16,7 +16,7 @@ class ProfileExternalIdEntity {
     this.id = -1,
     this.freebaseMid = '',
     this.freebaseId = '',
-    this.tvrageId = '',
+    this.tvrageId = -1,
     this.imdbId = '',
     this.wikidataId = '',
     this.facebookId = '',

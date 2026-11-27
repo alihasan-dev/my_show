@@ -62,7 +62,7 @@ class AppStrings {
   static const String keywords = 'Keywords';
   static const String recommendations = 'Recommendations';
   static const String noRecommendedMoviesFound = 'No recommended movies found';
-  static const String noKeywordsFound = 'No keywords found';
+  static const String noKeywordsFound = 'No keywords have been added';
   static const String noVideosFound = 'No videos found';
   static const String search = 'Search';
   static const String viewAll = 'View All';
