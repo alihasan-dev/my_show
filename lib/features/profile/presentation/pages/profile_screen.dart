@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import '../provider/profile_combined_credit_provider.dart';
 import '../widgets/profile_id_widget.dart';
 import '../widgets/profile_info_title.dart';
 import '../provider/credit_tv_provider.dart';
@@ -35,9 +36,12 @@ class ProfileScreen extends HookConsumerWidget {
     final creditTvData = ref.watch(tvCreditDataProvider(userId));
     final profileDetails = ref.watch(profileDetailsProvider(userId));
     final profileExternalIds = ref.watch(profileExternalIdProvider(userId));
+    final profileCombinedCredit = ref.watch(profileCombinedCreditProvider(userId));
     final creditMovieList = creditMoviesData.asData?.value.castEntity ?? [];
     final creditTvList = creditTvData.asData?.value.castEntity ?? [];
     final externalIds = profileExternalIds.asData?.value;
+    final combinedCrewCredit = profileCombinedCredit.asData?.value.crewEntity ?? [];
+    final combinedCastCredit = profileCombinedCredit.asData?.value.castEntity ?? [];
 
     creditMovieList.sort((a, b) {
       if ((a.releaseDate ?? '').isBlank && (b.releaseDate ?? '').isBlank) return 0;
@@ -56,6 +60,19 @@ class ProfileScreen extends HookConsumerWidget {
       if ((a.releaseDate ?? '').isBlank && (b.releaseDate ?? '').isBlank) return 0;
       if ((a.releaseDate ?? '').isBlank) return 1;
       if ((b.releaseDate ?? '').isBlank) return -1;
+      final first = DateTime.tryParse(a.releaseDate!);
+      final second = DateTime.tryParse(b.releaseDate!);
+      // Invalid dates also go to the end
+      if (first == null && second == null) return 0;
+      if (first == null) return 1;
+      if (second == null) return -1;
+      return second.compareTo(first);
+    });
+
+    combinedCastCredit.sort((a, b) {
+      if ((a.releaseDate ?? '').isBlank && (b.releaseDate ?? '').isBlank) return 0;
+      if ((a.releaseDate ?? '').isBlank) return -1;
+      if ((b.releaseDate ?? '').isBlank) return 1;
       final first = DateTime.tryParse(a.releaseDate!);
       final second = DateTime.tryParse(b.releaseDate!);
       // Invalid dates also go to the end
@@ -217,6 +234,52 @@ class ProfileScreen extends HookConsumerWidget {
                                 ),
                               ),
                             ],
+
+                            if (combinedCastCredit.isNotEmpty) ...[
+                              SizedBox(height: 10),
+                              MovieText(
+                                title: 'Combined Cast Credit',
+                                style: theme.bodyMedium?.copyWith(
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: 16,
+                                  color: MovieColors.textPrimary,
+                                ),
+                              ),
+                              SizedBox(height: 10),
+                              ///horizontal time line
+                              SizedBox(
+                                height: 20
+                              ),
+                              SizedBox(
+                                height: 230,
+                                child: ListView.separated(
+                                  scrollDirection: Axis.horizontal,
+                                  itemCount: combinedCastCredit.length,
+                                  separatorBuilder: (_, _) => SizedBox(
+                                    width: screenType == ScreenType.mobile
+                                    ? 4
+                                    : 12
+                                  ),
+                                  itemBuilder: (_, index) {
+                                    final cast = combinedCastCredit[index];
+                                    return MovieCastBanner(
+                                      onTap: () => context.pushNamed(
+                                        AppRoutes.movieDetails,
+                                        queryParameters: {
+                                          'id': cast.id.toString(),
+                                          'type': 'tv',
+                                        },
+                                      ),
+                                      title: cast.title ?? '',
+                                      subTitle: cast.character ?? '',
+                                      imagePath: (cast.posterPath ?? '').generateImageURL,
+                                      radius: 6,
+                                    );
+                                  },
+                                ),
+                              ),
+                            ],
+
                             Container(
                               decoration: BoxDecoration(
                                 color: MovieColors.grey.withValues(alpha: 0.1),

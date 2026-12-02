@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import '../models/combine_credit_model.dart';
 import '../models/external_id_model.dart';
 import '../models/profile_details_model.dart';
 import '../../../../core/network/dio_provider.dart';
@@ -10,6 +11,7 @@ abstract class ProfileDatasource {
   Future<MovieCreditModel> creditMovies({required String userId, required String type});
   Future<ProfileDetailsModel> profileDetails({required String userId});
   Future<ExternlIDModel> profileExternalIds({required String userId});
+  Future<CombineCreditModel> profileCombinedCredit({required String userId});
 }
 class ProfileDatasourceImp implements ProfileDatasource {
 
@@ -41,6 +43,15 @@ class ProfileDatasourceImp implements ProfileDatasource {
     final response = await dioClient.get('/3/person/$userId/external_ids');
     if (response.statusCode == 200) {
       return ExternlIDModel.fromJson(response.data);
+    }
+    throw CustomFailureException(message: 'Something went wrong');
+  }
+
+  @override
+  Future<CombineCreditModel> profileCombinedCredit({required String userId}) async {
+    final response = await dioClient.get('/3/person/$userId/combined_credits');
+    if (response.statusCode == 200) {
+      return CombineCreditModel.fromJson(response.data);
     }
     throw CustomFailureException(message: 'Something went wrong');
   }
