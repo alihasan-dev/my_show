@@ -214,6 +214,21 @@ extension StringExtensionUtils on String {
     : "https://www.youtube.com/watch?v=$videoId";
   }
 
+  Color get badgeColor {
+    final mediaType = toLowerCase();
+    switch (mediaType) {
+      case 'movie':
+        return const Color(0xff2EC5FF);
+      case 'tv':
+      case 'tv show':
+        return const Color(0xffFFB347);
+      case 'person':
+        return const Color(0xff67D76B);
+      default:
+        return Colors.grey;
+    }
+  }
+
 }
 
 extension ImageErrorExtensionUtils on ImageErrorIconSize {

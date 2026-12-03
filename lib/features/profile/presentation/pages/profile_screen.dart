@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import '../../../../core/utils/app_utils.dart';
 import '../provider/profile_combined_credit_provider.dart';
 import '../widgets/profile_id_widget.dart';
 import '../widgets/profile_info_title.dart';
@@ -36,12 +37,11 @@ class ProfileScreen extends HookConsumerWidget {
     final creditTvData = ref.watch(tvCreditDataProvider(userId));
     final profileDetails = ref.watch(profileDetailsProvider(userId));
     final profileExternalIds = ref.watch(profileExternalIdProvider(userId));
-    final profileCombinedCredit = ref.watch(profileCombinedCreditProvider(userId));
+    final profileCombinedCredit = ref.watch(profileCombinedCreditProvider);
     final creditMovieList = creditMoviesData.asData?.value.castEntity ?? [];
     final creditTvList = creditTvData.asData?.value.castEntity ?? [];
     final externalIds = profileExternalIds.asData?.value;
-    final combinedCrewCredit = profileCombinedCredit.asData?.value.crewEntity ?? [];
-    final combinedCastCredit = profileCombinedCredit.asData?.value.castEntity ?? [];
+    final combinedCastCredit = profileCombinedCredit.asData?.value ?? [];
 
     creditMovieList.sort((a, b) {
       if ((a.releaseDate ?? '').isBlank && (b.releaseDate ?? '').isBlank) return 0;
@@ -69,18 +69,12 @@ class ProfileScreen extends HookConsumerWidget {
       return second.compareTo(first);
     });
 
-    combinedCastCredit.sort((a, b) {
-      if ((a.releaseDate ?? '').isBlank && (b.releaseDate ?? '').isBlank) return 0;
-      if ((a.releaseDate ?? '').isBlank) return -1;
-      if ((b.releaseDate ?? '').isBlank) return 1;
-      final first = DateTime.tryParse(a.releaseDate!);
-      final second = DateTime.tryParse(b.releaseDate!);
-      // Invalid dates also go to the end
-      if (first == null && second == null) return 0;
-      if (first == null) return 1;
-      if (second == null) return -1;
-      return second.compareTo(first);
-    });
+    useEffect(() {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        ref.read(profileCombinedCreditProvider.notifier).getProfileCombinedCredit(userId: userId, type: ProfileCombinedCreditType.all);
+      });
+      return null;
+    }, []);
 
     return Scaffold(
       body: SafeArea(
@@ -234,7 +228,7 @@ class ProfileScreen extends HookConsumerWidget {
                                 ),
                               ),
                             ],
-
+                            ///cmobined cast credit list
                             if (combinedCastCredit.isNotEmpty) ...[
                               SizedBox(height: 10),
                               MovieText(
@@ -245,41 +239,192 @@ class ProfileScreen extends HookConsumerWidget {
                                   color: MovieColors.textPrimary,
                                 ),
                               ),
-                              SizedBox(height: 10),
                               ///horizontal time line
-                              SizedBox(
-                                height: 20
-                              ),
-                              SizedBox(
-                                height: 230,
-                                child: ListView.separated(
-                                  scrollDirection: Axis.horizontal,
-                                  itemCount: combinedCastCredit.length,
-                                  separatorBuilder: (_, _) => SizedBox(
-                                    width: screenType == ScreenType.mobile
-                                    ? 4
-                                    : 12
-                                  ),
-                                  itemBuilder: (_, index) {
-                                    final cast = combinedCastCredit[index];
-                                    return MovieCastBanner(
-                                      onTap: () => context.pushNamed(
-                                        AppRoutes.movieDetails,
-                                        queryParameters: {
-                                          'id': cast.id.toString(),
-                                          'type': 'tv',
-                                        },
+                              //
+                              SizedBox(height: 20),
+                              for (int index = 0; index < combinedCastCredit.length; index++)
+                                SizedBox(
+                                  height: 110,
+                                  child: Row(
+                                    crossAxisAlignment: CrossAxisAlignment.center,
+                                    children: [
+                                      Column(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          SizedBox(
+                                            height: 46, 
+                                            child: VerticalDivider(
+                                              color: index == 0
+                                              ? MovieColors.transparent
+                                              : MovieColors.primaryColor
+                                            )
+                                          ),
+                                          Icon(
+                                            Icons.radio_button_checked, 
+                                            color: MovieColors.primaryColor, 
+                                            size: 18
+                                          ),
+                                          SizedBox(
+                                            height: 46, 
+                                            child: VerticalDivider(
+                                              color: index == combinedCastCredit.length - 1
+                                              ? MovieColors.transparent
+                                              : MovieColors.primaryColor
+                                            )
+                                          ),
+                                        ],
                                       ),
-                                      title: cast.title ?? '',
-                                      subTitle: cast.character ?? '',
-                                      imagePath: (cast.posterPath ?? '').generateImageURL,
-                                      radius: 6,
-                                    );
-                                  },
-                                ),
-                              ),
+                                      SizedBox(width: 16),
+                                      Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          MovieText(
+                                            title: combinedCastCredit[index].year,
+                                            style: theme.titleMedium?.copyWith(
+                                              fontSize: 12
+                                            )
+                                          ),
+                                          MovieText(
+                                            title: '${(combinedCastCredit[index].totalCredit).padLeft(2, ' ')} Credits',
+                                            style: theme.titleSmall?.copyWith(
+                                              fontSize: 10,
+                                              color: MovieColors.grey
+                                            )
+                                          )
+                                        ],
+                                      ),
+                                      SizedBox(width: 18),
+                                      Expanded(
+                                        child: ListView.separated(
+                                          scrollDirection: Axis.horizontal,
+                                          itemCount: combinedCastCredit[index].castCrewEntity.length,
+                                          padding: EdgeInsets.zero,
+                                          separatorBuilder: (_, _) => SizedBox(width: screenType == ScreenType.mobile
+                                            ? AppUtils.cardGapHeightMobile
+                                            : 8
+                                          ),
+                                          itemBuilder: (_, subIndex) {
+                                            final subItem = combinedCastCredit[index].castCrewEntity[subIndex];
+                                            return InkWell(
+                                              onTap: () => context.pushNamed(
+                                                AppRoutes.movieDetails,
+                                                queryParameters: {
+                                                  'id': subItem.id.toString(),
+                                                  'type': subItem.mediaType,
+                                                },
+                                              ),
+                                              borderRadius: BorderRadius.circular(8),
+                                              child: Container(
+                                                height: double.maxFinite,
+                                                margin: EdgeInsets.symmetric(vertical: 4),
+                                                width: 320,
+                                                decoration: BoxDecoration(
+                                                  borderRadius: BorderRadius.circular(8),
+                                                  color: MovieColors.grey.withValues(alpha: 0.1),
+                                                ),
+                                                child: Row(
+                                                  mainAxisSize: MainAxisSize.min,
+                                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                                  spacing: 12,
+                                                  children: [
+                                                    MovieImageWidget(
+                                                      imagePath: (subItem.posterPath ?? '').isBlank
+                                                      ? ''
+                                                      : subItem.posterPath!.generateImageURL,
+                                                      width: 100,
+                                                      height: double.maxFinite,
+                                                      borderRadius: BorderRadius.only(
+                                                        topLeft: Radius.circular(8),
+                                                        bottomLeft: Radius.circular(8)
+                                                      ),
+                                                    ),
+                                                    Expanded(
+                                                      child: Padding(
+                                                        padding: const EdgeInsets.only(
+                                                          top: 8.0,
+                                                          bottom: 8.0,
+                                                          right: 8.0,
+                                                          left: 2.0
+                                                        ),
+                                                        child: Column(
+                                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                                          children: [
+                                                            MovieText(
+                                                              title: subItem.title ?? '',
+                                                              style: theme.bodyMedium?.copyWith(
+                                                                fontWeight: FontWeight.w400,
+                                                                fontSize: 13,
+                                                                color: MovieColors.textPrimary
+                                                              ),
+                                                              maxLine: 2,
+                                                              overflow: TextOverflow.ellipsis,
+                                                            ),
+                                                            const SizedBox(height: 5),
+                                                            // MovieText(
+                                                            //   title: item.releaseDate!.formatDOB(hideYrs: true),
+                                                            //   style: theme.labelMedium?.copyWith(
+                                                            //     color: MovieColors.grey
+                                                            //   ),
+                                                            // ),
+                                                            Container(
+                                                              padding: const EdgeInsets.symmetric(
+                                                                horizontal: 10,
+                                                                vertical: 4,
+                                                              ),
+                                                              decoration: ShapeDecoration(
+                                                                // color: badgeColor,
+                                                                color: (subItem.mediaType ?? '').badgeColor,
+                                                                shape: StadiumBorder()
+                                                              ),
+                                                              child: Text(
+                                                                (subItem.mediaType ?? '').toUpperCase(),
+                                                                style: const TextStyle(
+                                                                  fontSize: 9,
+                                                                  color: Colors.black,
+                                                                  fontWeight: FontWeight.bold,
+                                                                ),
+                                                              ),
+                                                            ),
+                                                            if (!(subItem.character ?? '').isBlank) ...[
+                                                              Spacer(),
+                                                              MovieText(
+                                                                title: 'as ${subItem.character}',
+                                                                maxLine: 1,
+                                                                style: theme.labelMedium?.copyWith(
+                                                                  color: MovieColors.grey
+                                                                ),
+                                                              ),
+                                                            ],
+                                                            // const Spacer(),
+                                                            // Expanded(
+                                                            //   child: MovieText(
+                                                            //     title: (item.overview ?? '').isBlank
+                                                            //     ? '-'
+                                                            //     : item.overview ?? '',
+                                                            //     overflow: TextOverflow.ellipsis,
+                                                            //     maxLine: 1,
+                                                            //     style: theme.labelMedium?.copyWith(
+                                                            //       color: MovieColors.grey
+                                                            //     ),
+                                                            //   ),
+                                                            // ),
+                                                          ],
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                              ),
+                                            );
+                                          },
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                )
                             ],
-
+                            SizedBox(height: 16),
                             Container(
                               decoration: BoxDecoration(
                                 color: MovieColors.grey.withValues(alpha: 0.1),
