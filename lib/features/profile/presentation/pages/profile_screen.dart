@@ -42,6 +42,7 @@ class ProfileScreen extends HookConsumerWidget {
     final creditTvList = creditTvData.asData?.value.castEntity ?? [];
     final externalIds = profileExternalIds.asData?.value;
     final combinedCastCredit = profileCombinedCredit.asData?.value ?? [];
+    final selectedPos = useState<int>(0);
 
     creditMovieList.sort((a, b) {
       if ((a.releaseDate ?? '').isBlank && (b.releaseDate ?? '').isBlank) return 0;
@@ -75,6 +76,8 @@ class ProfileScreen extends HookConsumerWidget {
       });
       return null;
     }, []);
+
+    final type = ['All', 'Tv', 'Movie'];
 
     return Scaffold(
       body: SafeArea(
@@ -231,13 +234,89 @@ class ProfileScreen extends HookConsumerWidget {
                             ///cmobined cast credit list
                             if (combinedCastCredit.isNotEmpty) ...[
                               SizedBox(height: 10),
-                              MovieText(
-                                title: 'Combined Cast Credit',
-                                style: theme.bodyMedium?.copyWith(
-                                  fontWeight: FontWeight.w600,
-                                  fontSize: 16,
-                                  color: MovieColors.textPrimary,
-                                ),
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                children: [
+                                  MovieText(
+                                    title: 'Combined Cast Credit',
+                                    style: theme.bodyMedium?.copyWith(
+                                      fontWeight: FontWeight.w600,
+                                      fontSize: 16,
+                                      color: MovieColors.textPrimary,
+                                    ),
+                                  ),
+                                  Container(
+                                    width: 181,
+                                    decoration: BoxDecoration(
+                                      color: MovieColors.grey.withValues(alpha: 0.1),
+                                      border: Border.all(width: 0.5, color: MovieColors.grey.withValues(alpha: 0.4)),
+                                      borderRadius: BorderRadius.circular(4)
+                                    ),
+                                    child: Stack(
+                                      children: [
+                                        AnimatedPositioned(
+                                          duration: const Duration(milliseconds: 650),
+                                          curve: Curves.linear,
+                                          left: selectedPos.value == 0
+                                          ? 0
+                                          : selectedPos.value == 1
+                                            ? 60
+                                            : 120,
+                                          child: Container(
+                                            width: 60,
+                                            height: 30,
+                                            padding: EdgeInsets.symmetric(vertical: 4),
+                                            alignment: Alignment.center,
+                                            decoration: BoxDecoration(
+                                              color: MovieColors.primaryColor,
+                                              borderRadius: BorderRadius.circular(4)
+                                            ),
+                                          ),
+                                        ),
+                                        Row(
+                                          children: List.generate(
+                                            type.length,
+                                            (index) {
+                                              final item = type[index];
+                                              return SizedBox(
+                                                width: 60,
+                                                height: 30,
+                                                child: InkWell(
+                                                  onTap: () {
+                                                    selectedPos.value = index;
+                                                    var type = ProfileCombinedCreditType.all;
+                                                    if (index == 1) {
+                                                      type = ProfileCombinedCreditType.tv;
+                                                    }
+                                                    if (index == 2) {
+                                                      type = ProfileCombinedCreditType.movie;
+                                                    }
+                                                    ref.read(profileCombinedCreditProvider.notifier).getProfileCombinedCredit(userId: userId, type: type);
+                                                  },
+                                                  borderRadius: BorderRadius.circular(30),
+                                                  child: Center(
+                                                    child: MovieText(
+                                                      title: item,
+                                                      style: theme.bodyMedium?.copyWith(
+                                                        color: selectedPos.value == index
+                                                        ?MovieColors.black
+                                                        :MovieColors.grey,
+                                                        fontWeight: selectedPos.value == index
+                                                        ? FontWeight.w600
+                                                        : FontWeight.w500,
+                                                        fontSize: 13
+                                                      ),
+                                                    ),
+                                                  ),
+                                                ),
+                                              );
+                                            },
+                                          ),
+                                        ),
+                                      ],
+                                    )
+                                  )
+                                ],
                               ),
                               ///horizontal time line
                               //

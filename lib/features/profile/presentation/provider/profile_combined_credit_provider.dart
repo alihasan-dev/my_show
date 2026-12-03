@@ -15,7 +15,7 @@ class ProfileCombinedCreditNotifier extends StateNotifier<AsyncValue<List<Profil
 
   ProfileCombinedCreditNotifier(this.profileCombinedCreditUseCase) : super(AsyncValue.loading());
 
-  Future<void> getProfileCombinedCredit({required String userId, ProfileCombinedCreditType type =ProfileCombinedCreditType.all}) async {
+  Future<void> getProfileCombinedCredit({required String userId, ProfileCombinedCreditType type = ProfileCombinedCreditType.all}) async {
     if (castEntityList.isEmpty && crewEntityList.isEmpty) {
       final result = await profileCombinedCreditUseCase.profileCombinedCredit(userId: userId);
       result.fold(
@@ -35,6 +35,12 @@ class ProfileCombinedCreditNotifier extends StateNotifier<AsyncValue<List<Profil
       for (final item in castEntityList) {
         final date = (item.releaseDate ?? '');
         if (date.isBlank || date.length < 4) continue;
+        final mediaType = item.mediaType ?? '';
+
+        if (type == ProfileCombinedCreditType.movie && mediaType == 'tv') continue;
+
+        if (type == ProfileCombinedCreditType.tv && mediaType == 'movie') continue;
+
         final year = date.substring(0, 4);
         if (map[year] == null) {
           map[year] = [item];

@@ -23,10 +23,12 @@ sealed class CastCrewCredit with _$CastCrewCredit {
     String? title,
     @JsonKey(name: 'original_language') String? originalLanguage,
     @JsonKey(name: 'original_title') String? originalTitle,
+    @JsonKey(name: 'original_name') String? originalName,
     String? overview,
     double? popularity,
     @JsonKey(name: 'poster_path') String? posterPath,
     @JsonKey(name: 'release_date') String? releaseDate,
+    @JsonKey(name: 'first_air_date') String? firstAirDate,
     bool? softcore,
     bool? video,
     @JsonKey(name: 'vote_average') double? voteAverage,
@@ -35,6 +37,9 @@ sealed class CastCrewCredit with _$CastCrewCredit {
     @JsonKey(name: 'credit_id') String? creditId,
     int? order,
     @JsonKey(name: 'media_type') String? mediaType,
+    @JsonKey(name: 'first_credit_air_date') String? firstCreditAirDate,
+    @JsonKey(name: 'episode_count') int? episodeCount,
+    String? department
   }) = _CastCrewCredit;
 
   factory CastCrewCredit.fromJson(Map<String, dynamic> json) => _$CastCrewCreditFromJson(json);
