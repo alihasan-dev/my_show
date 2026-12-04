@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ExternlIDModel {
 
- int? get id;@JsonKey(name: 'freebase_mid') String? get freebaseMid;@JsonKey(name: 'freebase_id') String? get freebaseId;@JsonKey(name: 'imdb_id') String? get imdbId;@JsonKey(name: 'tvrage_id') String? get tvrageId;@JsonKey(name: 'wikidata_id') String? get wikidataId;@JsonKey(name: 'facebook_id') String? get facebookId;@JsonKey(name: 'instagram_id') String? get instagramId;@JsonKey(name: 'tiktok_id') String? get tiktokId;@JsonKey(name: 'twitter_id') String? get twitterId;@JsonKey(name: 'youtube_id') String? get youtubeId;
+ int? get id;@JsonKey(name: 'freebase_mid') String? get freebaseMid;@JsonKey(name: 'freebase_id') String? get freebaseId;@JsonKey(name: 'imdb_id') String? get imdbId;@JsonKey(name: 'tvrage_id') int? get tvrageId;@JsonKey(name: 'wikidata_id') String? get wikidataId;@JsonKey(name: 'facebook_id') String? get facebookId;@JsonKey(name: 'instagram_id') String? get instagramId;@JsonKey(name: 'tiktok_id') String? get tiktokId;@JsonKey(name: 'twitter_id') String? get twitterId;@JsonKey(name: 'youtube_id') String? get youtubeId;
 /// Create a copy of ExternlIDModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -54,7 +54,7 @@ abstract mixin class $ExternlIDModelCopyWith<$Res>  {
   factory $ExternlIDModelCopyWith(ExternlIDModel value, $Res Function(ExternlIDModel) _then) = _$ExternlIDModelCopyWithImpl;
 @useResult
 $Res call({
- int? id,@JsonKey(name: 'freebase_mid') String? freebaseMid,@JsonKey(name: 'freebase_id') String? freebaseId,@JsonKey(name: 'imdb_id') String? imdbId,@JsonKey(name: 'tvrage_id') String? tvrageId,@JsonKey(name: 'wikidata_id') String? wikidataId,@JsonKey(name: 'facebook_id') String? facebookId,@JsonKey(name: 'instagram_id') String? instagramId,@JsonKey(name: 'tiktok_id') String? tiktokId,@JsonKey(name: 'twitter_id') String? twitterId,@JsonKey(name: 'youtube_id') String? youtubeId
+ int? id,@JsonKey(name: 'freebase_mid') String? freebaseMid,@JsonKey(name: 'freebase_id') String? freebaseId,@JsonKey(name: 'imdb_id') String? imdbId,@JsonKey(name: 'tvrage_id') int? tvrageId,@JsonKey(name: 'wikidata_id') String? wikidataId,@JsonKey(name: 'facebook_id') String? facebookId,@JsonKey(name: 'instagram_id') String? instagramId,@JsonKey(name: 'tiktok_id') String? tiktokId,@JsonKey(name: 'twitter_id') String? twitterId,@JsonKey(name: 'youtube_id') String? youtubeId
 });
 
 
@@ -78,7 +78,7 @@ as int?,freebaseMid: freezed == freebaseMid ? _self.freebaseMid : freebaseMid //
 as String?,freebaseId: freezed == freebaseId ? _self.freebaseId : freebaseId // ignore: cast_nullable_to_non_nullable
 as String?,imdbId: freezed == imdbId ? _self.imdbId : imdbId // ignore: cast_nullable_to_non_nullable
 as String?,tvrageId: freezed == tvrageId ? _self.tvrageId : tvrageId // ignore: cast_nullable_to_non_nullable
-as String?,wikidataId: freezed == wikidataId ? _self.wikidataId : wikidataId // ignore: cast_nullable_to_non_nullable
+as int?,wikidataId: freezed == wikidataId ? _self.wikidataId : wikidataId // ignore: cast_nullable_to_non_nullable
 as String?,facebookId: freezed == facebookId ? _self.facebookId : facebookId // ignore: cast_nullable_to_non_nullable
 as String?,instagramId: freezed == instagramId ? _self.instagramId : instagramId // ignore: cast_nullable_to_non_nullable
 as String?,tiktokId: freezed == tiktokId ? _self.tiktokId : tiktokId // ignore: cast_nullable_to_non_nullable
@@ -166,7 +166,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int? id, @JsonKey(name: 'freebase_mid')  String? freebaseMid, @JsonKey(name: 'freebase_id')  String? freebaseId, @JsonKey(name: 'imdb_id')  String? imdbId, @JsonKey(name: 'tvrage_id')  String? tvrageId, @JsonKey(name: 'wikidata_id')  String? wikidataId, @JsonKey(name: 'facebook_id')  String? facebookId, @JsonKey(name: 'instagram_id')  String? instagramId, @JsonKey(name: 'tiktok_id')  String? tiktokId, @JsonKey(name: 'twitter_id')  String? twitterId, @JsonKey(name: 'youtube_id')  String? youtubeId)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int? id, @JsonKey(name: 'freebase_mid')  String? freebaseMid, @JsonKey(name: 'freebase_id')  String? freebaseId, @JsonKey(name: 'imdb_id')  String? imdbId, @JsonKey(name: 'tvrage_id')  int? tvrageId, @JsonKey(name: 'wikidata_id')  String? wikidataId, @JsonKey(name: 'facebook_id')  String? facebookId, @JsonKey(name: 'instagram_id')  String? instagramId, @JsonKey(name: 'tiktok_id')  String? tiktokId, @JsonKey(name: 'twitter_id')  String? twitterId, @JsonKey(name: 'youtube_id')  String? youtubeId)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ExternlIDModel() when $default != null:
 return $default(_that.id,_that.freebaseMid,_that.freebaseId,_that.imdbId,_that.tvrageId,_that.wikidataId,_that.facebookId,_that.instagramId,_that.tiktokId,_that.twitterId,_that.youtubeId);case _:
@@ -187,7 +187,7 @@ return $default(_that.id,_that.freebaseMid,_that.freebaseId,_that.imdbId,_that.t
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int? id, @JsonKey(name: 'freebase_mid')  String? freebaseMid, @JsonKey(name: 'freebase_id')  String? freebaseId, @JsonKey(name: 'imdb_id')  String? imdbId, @JsonKey(name: 'tvrage_id')  String? tvrageId, @JsonKey(name: 'wikidata_id')  String? wikidataId, @JsonKey(name: 'facebook_id')  String? facebookId, @JsonKey(name: 'instagram_id')  String? instagramId, @JsonKey(name: 'tiktok_id')  String? tiktokId, @JsonKey(name: 'twitter_id')  String? twitterId, @JsonKey(name: 'youtube_id')  String? youtubeId)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int? id, @JsonKey(name: 'freebase_mid')  String? freebaseMid, @JsonKey(name: 'freebase_id')  String? freebaseId, @JsonKey(name: 'imdb_id')  String? imdbId, @JsonKey(name: 'tvrage_id')  int? tvrageId, @JsonKey(name: 'wikidata_id')  String? wikidataId, @JsonKey(name: 'facebook_id')  String? facebookId, @JsonKey(name: 'instagram_id')  String? instagramId, @JsonKey(name: 'tiktok_id')  String? tiktokId, @JsonKey(name: 'twitter_id')  String? twitterId, @JsonKey(name: 'youtube_id')  String? youtubeId)  $default,) {final _that = this;
 switch (_that) {
 case _ExternlIDModel():
 return $default(_that.id,_that.freebaseMid,_that.freebaseId,_that.imdbId,_that.tvrageId,_that.wikidataId,_that.facebookId,_that.instagramId,_that.tiktokId,_that.twitterId,_that.youtubeId);}
@@ -204,7 +204,7 @@ return $default(_that.id,_that.freebaseMid,_that.freebaseId,_that.imdbId,_that.t
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int? id, @JsonKey(name: 'freebase_mid')  String? freebaseMid, @JsonKey(name: 'freebase_id')  String? freebaseId, @JsonKey(name: 'imdb_id')  String? imdbId, @JsonKey(name: 'tvrage_id')  String? tvrageId, @JsonKey(name: 'wikidata_id')  String? wikidataId, @JsonKey(name: 'facebook_id')  String? facebookId, @JsonKey(name: 'instagram_id')  String? instagramId, @JsonKey(name: 'tiktok_id')  String? tiktokId, @JsonKey(name: 'twitter_id')  String? twitterId, @JsonKey(name: 'youtube_id')  String? youtubeId)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int? id, @JsonKey(name: 'freebase_mid')  String? freebaseMid, @JsonKey(name: 'freebase_id')  String? freebaseId, @JsonKey(name: 'imdb_id')  String? imdbId, @JsonKey(name: 'tvrage_id')  int? tvrageId, @JsonKey(name: 'wikidata_id')  String? wikidataId, @JsonKey(name: 'facebook_id')  String? facebookId, @JsonKey(name: 'instagram_id')  String? instagramId, @JsonKey(name: 'tiktok_id')  String? tiktokId, @JsonKey(name: 'twitter_id')  String? twitterId, @JsonKey(name: 'youtube_id')  String? youtubeId)?  $default,) {final _that = this;
 switch (_that) {
 case _ExternlIDModel() when $default != null:
 return $default(_that.id,_that.freebaseMid,_that.freebaseId,_that.imdbId,_that.tvrageId,_that.wikidataId,_that.facebookId,_that.instagramId,_that.tiktokId,_that.twitterId,_that.youtubeId);case _:
@@ -226,7 +226,7 @@ class _ExternlIDModel implements ExternlIDModel {
 @override@JsonKey(name: 'freebase_mid') final  String? freebaseMid;
 @override@JsonKey(name: 'freebase_id') final  String? freebaseId;
 @override@JsonKey(name: 'imdb_id') final  String? imdbId;
-@override@JsonKey(name: 'tvrage_id') final  String? tvrageId;
+@override@JsonKey(name: 'tvrage_id') final  int? tvrageId;
 @override@JsonKey(name: 'wikidata_id') final  String? wikidataId;
 @override@JsonKey(name: 'facebook_id') final  String? facebookId;
 @override@JsonKey(name: 'instagram_id') final  String? instagramId;
@@ -269,7 +269,7 @@ abstract mixin class _$ExternlIDModelCopyWith<$Res> implements $ExternlIDModelCo
   factory _$ExternlIDModelCopyWith(_ExternlIDModel value, $Res Function(_ExternlIDModel) _then) = __$ExternlIDModelCopyWithImpl;
 @override @useResult
 $Res call({
- int? id,@JsonKey(name: 'freebase_mid') String? freebaseMid,@JsonKey(name: 'freebase_id') String? freebaseId,@JsonKey(name: 'imdb_id') String? imdbId,@JsonKey(name: 'tvrage_id') String? tvrageId,@JsonKey(name: 'wikidata_id') String? wikidataId,@JsonKey(name: 'facebook_id') String? facebookId,@JsonKey(name: 'instagram_id') String? instagramId,@JsonKey(name: 'tiktok_id') String? tiktokId,@JsonKey(name: 'twitter_id') String? twitterId,@JsonKey(name: 'youtube_id') String? youtubeId
+ int? id,@JsonKey(name: 'freebase_mid') String? freebaseMid,@JsonKey(name: 'freebase_id') String? freebaseId,@JsonKey(name: 'imdb_id') String? imdbId,@JsonKey(name: 'tvrage_id') int? tvrageId,@JsonKey(name: 'wikidata_id') String? wikidataId,@JsonKey(name: 'facebook_id') String? facebookId,@JsonKey(name: 'instagram_id') String? instagramId,@JsonKey(name: 'tiktok_id') String? tiktokId,@JsonKey(name: 'twitter_id') String? twitterId,@JsonKey(name: 'youtube_id') String? youtubeId
 });
 
 
@@ -293,7 +293,7 @@ as int?,freebaseMid: freezed == freebaseMid ? _self.freebaseMid : freebaseMid //
 as String?,freebaseId: freezed == freebaseId ? _self.freebaseId : freebaseId // ignore: cast_nullable_to_non_nullable
 as String?,imdbId: freezed == imdbId ? _self.imdbId : imdbId // ignore: cast_nullable_to_non_nullable
 as String?,tvrageId: freezed == tvrageId ? _self.tvrageId : tvrageId // ignore: cast_nullable_to_non_nullable
-as String?,wikidataId: freezed == wikidataId ? _self.wikidataId : wikidataId // ignore: cast_nullable_to_non_nullable
+as int?,wikidataId: freezed == wikidataId ? _self.wikidataId : wikidataId // ignore: cast_nullable_to_non_nullable
 as String?,facebookId: freezed == facebookId ? _self.facebookId : facebookId // ignore: cast_nullable_to_non_nullable
 as String?,instagramId: freezed == instagramId ? _self.instagramId : instagramId // ignore: cast_nullable_to_non_nullable
 as String?,tiktokId: freezed == tiktokId ? _self.tiktokId : tiktokId // ignore: cast_nullable_to_non_nullable

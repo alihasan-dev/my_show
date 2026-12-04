@@ -12,3 +12,5 @@ enum WatchlistFavType {
 }
 
 enum ImageErrorIconSize {large, medium, small}
+
+enum ProfileCombinedCreditType {all, movie, tv}

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 import '../constants/app_strings.dart';
 import '../../core/utils/app_enums.dart';
@@ -212,6 +212,21 @@ extension StringExtensionUtils on String {
     return videoId.isBlank
     ? ''
     : "https://www.youtube.com/watch?v=$videoId";
+  }
+
+  Color get badgeColor {
+    final mediaType = toLowerCase();
+    switch (mediaType) {
+      case 'movie':
+        return const Color(0xff2EC5FF);
+      case 'tv':
+      case 'tv show':
+        return const Color(0xffFFB347);
+      case 'person':
+        return const Color(0xff67D76B);
+      default:
+        return Colors.grey;
+    }
   }
 
 }

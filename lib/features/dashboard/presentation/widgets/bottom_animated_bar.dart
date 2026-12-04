@@ -1,14 +1,16 @@
-import 'package:flutter/material.dart';
-import 'dashboard_bottom_bar_item_list.dart';
+import 'package:material_ui/material_ui.dart';
+import '../../domain/entities/label_icon_model.dart';
 import '../../../../core/constants/movie_colors.dart';
 class MovieBottomNavigation extends StatelessWidget {
   final int selectedIndex;
   final ValueChanged<int> onChanged;
+  final List<LabelIcon> bottomBarItemList;
 
   const MovieBottomNavigation({
     super.key,
     required this.selectedIndex,
     required this.onChanged,
+    this.bottomBarItemList = const []
   });
 
   static const double itemWidth = 60;
@@ -16,28 +18,20 @@ class MovieBottomNavigation extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final items = bottomBarIconList;
+    if (bottomBarItemList.isEmpty) return SizedBox.shrink();
     final bottomPadding = MediaQuery.of(context).padding.bottom;
 
     return SizedBox(
       height: 65 + bottomPadding,
-      // height: 65,
       child: LayoutBuilder(
         builder: (context, constraints) {
           const itemWidth = 60.0;
-    const horizontalPadding = 24.0;
-
-    final stackWidth =
-        constraints.maxWidth - (horizontalPadding * 2);
-
-    final spacing = items.length > 1
-        ? (stackWidth - (items.length * itemWidth)) /
-            (items.length - 1)
-        : 0;
-
-    final selectedX =
-        selectedIndex * (itemWidth + spacing);
-
+          const horizontalPadding = 24.0;
+          final stackWidth = constraints.maxWidth - (horizontalPadding * 2);
+          final spacing = bottomBarItemList.length > 1
+          ? (stackWidth - (bottomBarItemList.length * itemWidth)) / (bottomBarItemList.length - 1)
+          : 0;
+          final selectedX = selectedIndex * (itemWidth + spacing);
           return Padding(
             padding: const EdgeInsets.only(left: 24.0, right: 24.0, top: 12),
             child: Stack(
@@ -53,21 +47,18 @@ class MovieBottomNavigation extends StatelessWidget {
                     width: itemWidth,
                     height: 38,
                     decoration: ShapeDecoration(
-                      color: MovieColors.primaryColor.withValues(
-                        alpha: 0.85,
-                      ),
+                      color: MovieColors.primaryColor.withValues(alpha: 0.85),
                       shape: const StadiumBorder(),
                     ),
                   ),
                 ),
-            
                 // Icons
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: List.generate(
-                    items.length,
+                    bottomBarItemList.length,
                     (index) {
-                      final item = items[index];
+                      final item = bottomBarItemList[index];
                       return SizedBox(
                         width: itemWidth,
                         height: 40,
@@ -89,8 +80,8 @@ class MovieBottomNavigation extends StatelessWidget {
                         ),
                       );
                     },
-                  )
-                )
+                  ),
+                ),
               ],
             ),
           );

@@ -6,7 +6,7 @@ class AppStrings {
   static const String baseURL = "https://api.themoviedb.org";
   static const String imageBaseURL = "https://image.tmdb.org/t/p/w500";
 
-  static const String appName = 'MyShow';
+  static const String appName = 'Asteria';
   static const String biography = 'Biography';
   static const String readMore = 'Read More';
   static const String readLess = 'Read Less';
@@ -62,7 +62,7 @@ class AppStrings {
   static const String keywords = 'Keywords';
   static const String recommendations = 'Recommendations';
   static const String noRecommendedMoviesFound = 'No recommended movies found';
-  static const String noKeywordsFound = 'No keywords found';
+  static const String noKeywordsFound = 'No keywords have been added';
   static const String noVideosFound = 'No videos found';
   static const String search = 'Search';
   static const String viewAll = 'View All';

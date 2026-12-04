@@ -1,5 +1,6 @@
 import 'package:dartz/dartz.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:my_show/features/profile/domain/entities/combined_credit_entity.dart';
 import '/core/utils/custom_exception.dart';
 import '/features/profile/data/datasource/profile_datasource.dart';
 import '/features/profile/domain/entities/movie_credit_entity.dart';
@@ -97,6 +98,66 @@ class ProfileRepositoryImp implements ProfileRepository {
       ));
     } else {
       return Left(CustomFailureException(message: 'No internet connection'));
+    }
+  }
+
+  @override
+  Future<Either<CustomFailureException, CombinedCreditEntity>> combinedCredits({required String userId}) async {
+    if (await connectivity.hasConnection) {
+      final response = await profileDatasource.profileCombinedCredit(userId: userId);
+      return Right(CombinedCreditEntity(
+        id: response.id,
+        castEntity: response.cast?.map((item) {
+          return CastCrewEntity(
+            adult: item.adult,
+            backdropPath: item.backdropPath,
+            genreId: item.genreId,
+            id: item.id,
+            originalLanguage: item.originalLanguage,
+            originalTitle: item.originalTitle,
+            overview: item.overview,
+            popularity: item.popularity,
+            posterPath: item.posterPath,
+            releaseDate: item.releaseDate ?? item.firstAirDate,
+            title: item.title ?? item.originalName,
+            video: item.video,
+            voteAverage: item.voteAverage,
+            voteCount: item.voteCount,
+            character: item.character,
+            creditId: item.creditId,
+            order: item.order,
+            softcore: item.softcore,
+            mediaType: item.mediaType
+          );
+        }).toList(),
+        crewEntity: response.crew?.map((item) {
+          return CastCrewEntity(
+            adult: item.adult,
+            backdropPath: item.backdropPath,
+            genreId: item.genreId,
+            id: item.id,
+            originalLanguage: item.originalLanguage,
+            originalTitle: item.originalTitle ,
+            overview: item.overview,
+            popularity: item.popularity,
+            posterPath: item.posterPath,
+            releaseDate: item.releaseDate ?? item.firstAirDate,
+            title: item.title ?? item.originalName,
+            video: item.video,
+            voteAverage: item.voteAverage,
+            voteCount: item.voteCount,
+            character: item.character,
+            creditId: item.creditId,
+            order: item.order,
+            softcore: item.softcore,
+            mediaType: item.mediaType
+          );
+        }).toList()
+      ));
+    } else {
+      return Left(CustomFailureException(
+        message: 'No internet connection'
+      ));
     }
   }
 

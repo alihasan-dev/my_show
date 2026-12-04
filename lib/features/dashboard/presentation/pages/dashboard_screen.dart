@@ -1,7 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import '../../../../core/constants/app_strings.dart';
+import '../../domain/entities/label_icon_model.dart';
 import '/features/profile/presentation/pages/people_screen.dart';
 import '../widgets/bottom_animated_bar.dart';
 import '../widgets/dashboard_bottom_bar_item_list.dart';
@@ -31,6 +33,7 @@ class DashboardScreen extends HookConsumerWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         final mobileView = constraints.maxWidth.screenType == ScreenType.mobile;
+        final bottomBarItemList = <LabelIcon>[...bottomBarIconList, if (!mobileView) LabelIcon(title: AppStrings.about, iconData: Icons.info)];
         return Scaffold(
           // appBar: AppBar(toolbarHeight: 0,),
           body: Container(
@@ -40,10 +43,11 @@ class DashboardScreen extends HookConsumerWidget {
               children: [
                 // 1. Constrained Header
                 if (!mobileView) ...[
-                  Header(
+                  WebHeader(
                     selectedIndex: bottomSelectedIndex.value,
+                    bottomBarItemList: bottomBarItemList,
                     onTap: (index) {
-                      if (index == bottomBarIconList.length - 1) {
+                      if (index == bottomBarItemList.length - 1) {
                         showGeneralDialog(
                           context: context, 
                           barrierDismissible: true,
@@ -136,6 +140,7 @@ class DashboardScreen extends HookConsumerWidget {
             builder: (_, selectedIndex, _) {
               return MovieBottomNavigation(
                 selectedIndex: selectedIndex,
+                bottomBarItemList: bottomBarItemList,
                 onChanged: (index) {
                   bottomSelectedIndex.value = index;
                 },
@@ -148,19 +153,22 @@ class DashboardScreen extends HookConsumerWidget {
   }
 }
 
-class Header extends HookConsumerWidget {
+class WebHeader extends HookConsumerWidget {
 
   final int selectedIndex;
   final Function(int)? onTap;
+  final List<LabelIcon> bottomBarItemList;
 
-  const Header({
+  const WebHeader({
     this.selectedIndex = 0,
     this.onTap,
+    this.bottomBarItemList = const [],
     super.key
   });
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    if (bottomBarItemList.isEmpty) return SizedBox.shrink();
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 14),
       child: SizedBox(
@@ -180,9 +188,9 @@ class Header extends HookConsumerWidget {
                 ),
                 SizedBox(width: 5),
                 ...List.generate(
-                  bottomBarIconList.length, 
+                  bottomBarItemList.length, 
                   (index) {
-                    final item = bottomBarIconList[index];
+                    final item = bottomBarItemList[index];
                     final isSelected = selectedIndex == index;
                     return InkWell(
                       onTap: () => onTap?.call(index),

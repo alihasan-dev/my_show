@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../../core/widgets/movie_text.dart';
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/constants/movie_colors.dart';
@@ -22,19 +22,19 @@ class RecentSearchTile extends StatelessWidget {
     this.onRemove,
   });
 
-  Color get badgeColor {
-    switch (mediaType.toLowerCase()) {
-      case 'movie':
-        return const Color(0xff2EC5FF);
-      case 'tv':
-      case 'tv show':
-        return const Color(0xffFFB347);
-      case 'person':
-        return const Color(0xff67D76B);
-      default:
-        return Colors.grey;
-    }
-  }
+  // Color get badgeColor {
+  //   switch (mediaType.toLowerCase()) {
+  //     case 'movie':
+  //       return const Color(0xff2EC5FF);
+  //     case 'tv':
+  //     case 'tv show':
+  //       return const Color(0xffFFB347);
+  //     case 'person':
+  //       return const Color(0xff67D76B);
+  //     default:
+  //       return Colors.grey;
+  //   }
+  // }
 
   String get getSubTitle {
     switch (mediaType.toLowerCase()) {
@@ -96,7 +96,8 @@ class RecentSearchTile extends StatelessWidget {
                             vertical: 5,
                           ),
                           decoration: ShapeDecoration(
-                            color: badgeColor,
+                            // color: badgeColor,
+                            color: mediaType.badgeColor,
                             shape: StadiumBorder()
                           ),
                           child: Text(

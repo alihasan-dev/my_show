@@ -12,7 +12,7 @@ _ExternlIDModel _$ExternlIDModelFromJson(Map<String, dynamic> json) =>
       freebaseMid: json['freebase_mid'] as String?,
       freebaseId: json['freebase_id'] as String?,
       imdbId: json['imdb_id'] as String?,
-      tvrageId: json['tvrage_id'] as String?,
+      tvrageId: (json['tvrage_id'] as num?)?.toInt(),
       wikidataId: json['wikidata_id'] as String?,
       facebookId: json['facebook_id'] as String?,
       instagramId: json['instagram_id'] as String?,
