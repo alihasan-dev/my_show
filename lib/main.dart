@@ -23,13 +23,8 @@ Future<void> main() async {
       // Adds request headers and IP for users, for more info visit:
       // https://docs.sentry.io/platforms/dart/guides/flutter/data-management/data-collected/
       options.sendDefaultPii = true;
-      // options.enableLogs = kReleaseMode;
-      // Set tracesSampleRate to 1.0 to capture 100% of transactions for tracing.
       // We recommend adjusting this value in production.
       options.tracesSampleRate = kReleaseMode ? 1.0 : 0.0;
-      // The sampling rate for profiling is relative to tracesSampleRate
-      // Setting to 1.0 will profile 100% of sampled transactions:
-      // options.profilesSampleRate = 1.0;
       // Configure Session Replay
       options.replay.sessionSampleRate = kReleaseMode ? 0.1 : 0.0;
       options.replay.onErrorSampleRate = kReleaseMode ? 1.0 : 0.0;
