@@ -16,8 +16,19 @@ class ProfileCombinedCreditNotifier extends StateNotifier<AsyncValue<List<Profil
   ProfileCombinedCreditNotifier(this.profileCombinedCreditUseCase) : super(AsyncValue.loading());
 
   Future<void> getProfileCombinedCredit({required String userId, ProfileCombinedCreditType type = ProfileCombinedCreditType.all}) async {
-    if (castEntityList.isEmpty && crewEntityList.isEmpty) {
-      final result = await profileCombinedCreditUseCase.profileCombinedCredit(userId: userId);
+    // if (castEntityList.isEmpty && crewEntityList.isEmpty) {
+    //   final result = await profileCombinedCreditUseCase.profileCombinedCredit(userId: userId);
+    //   result.fold(
+    //     (failure) => state = AsyncValue.error(failure.message, StackTrace.current),
+    //     (provider) {
+    //       castEntityList.clear();
+    //       crewEntityList.clear();
+    //       castEntityList.addAll(provider.castEntity ?? []);
+    //       crewEntityList.addAll(provider.crewEntity ?? []);
+    //     },
+    //   );
+    // }
+    final result = await profileCombinedCreditUseCase.profileCombinedCredit(userId: userId);
       result.fold(
         (failure) => state = AsyncValue.error(failure.message, StackTrace.current),
         (provider) {
@@ -27,10 +38,46 @@ class ProfileCombinedCreditNotifier extends StateNotifier<AsyncValue<List<Profil
           crewEntityList.addAll(provider.crewEntity ?? []);
         },
       );
-    }
     if (castEntityList.isEmpty && crewEntityList.isEmpty) {
       state = AsyncValue.error('Unable to fetch the combine credit', StackTrace.current); 
     } else {
+      _setCombinedCredit();
+      // final map = <String, List<CastCrewEntity>>{};
+      // for (final item in castEntityList) {
+      //   final date = (item.releaseDate ?? '');
+      //   if (date.isBlank || date.length < 4) continue;
+      //   final mediaType = item.mediaType ?? '';
+
+      //   if (type == ProfileCombinedCreditType.movie && mediaType == 'tv') continue;
+
+      //   if (type == ProfileCombinedCreditType.tv && mediaType == 'movie') continue;
+
+      //   final year = date.substring(0, 4);
+      //   if (map[year] == null) {
+      //     map[year] = [item];
+      //   } else {
+      //     map[year] = [item, ...map[year]!];
+      //   }
+      // }
+      // final profileCreditList = <ProfileCombinedCreditEntity>[];
+      // map.forEach((key, value) {
+      //   profileCreditList.add(ProfileCombinedCreditEntity(
+      //     year: key,
+      //     totalCredit: value.length.toString(),
+      //     castCrewEntity: value
+      //   ));
+      // });
+      // profileCreditList.sort((a, b) => b.year.compareTo(a.year));
+      // state = AsyncValue.data(profileCreditList);
+    }
+  }
+
+  void filterCombinedCredit({ProfileCombinedCreditType type = ProfileCombinedCreditType.all}) { 
+    _setCombinedCredit(type: type);
+  }
+
+  void _setCombinedCredit({ProfileCombinedCreditType type = ProfileCombinedCreditType.all}) {
+    if (castEntityList.isNotEmpty && crewEntityList.isNotEmpty) {
       final map = <String, List<CastCrewEntity>>{};
       for (final item in castEntityList) {
         final date = (item.releaseDate ?? '');
@@ -63,7 +110,7 @@ class ProfileCombinedCreditNotifier extends StateNotifier<AsyncValue<List<Profil
 
 }
 
-final profileCombinedCreditProvider = StateNotifierProvider.autoDispose<ProfileCombinedCreditNotifier, AsyncValue<List<ProfileCombinedCreditEntity>>>((ref) {
+final profileCombinedCreditProvider = StateNotifierProvider.autoDispose.family<ProfileCombinedCreditNotifier, AsyncValue<List<ProfileCombinedCreditEntity>>, String>((ref, userId) {
   return ProfileCombinedCreditNotifier(ref.read(profileCombinedCreditUseCaseProvider));
 });
 

@@ -37,7 +37,7 @@ class ProfileScreen extends HookConsumerWidget {
     final creditTvData = ref.watch(tvCreditDataProvider(userId));
     final profileDetails = ref.watch(profileDetailsProvider(userId));
     final profileExternalIds = ref.watch(profileExternalIdProvider(userId));
-    final profileCombinedCredit = ref.watch(profileCombinedCreditProvider);
+    final profileCombinedCredit = ref.watch(profileCombinedCreditProvider(userId));
     final creditMovieList = creditMoviesData.asData?.value.castEntity ?? [];
     final creditTvList = creditTvData.asData?.value.castEntity ?? [];
     final externalIds = profileExternalIds.asData?.value;
@@ -72,10 +72,10 @@ class ProfileScreen extends HookConsumerWidget {
 
     useEffect(() {
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        ref.read(profileCombinedCreditProvider.notifier).getProfileCombinedCredit(userId: userId, type: ProfileCombinedCreditType.all);
+        ref.read(profileCombinedCreditProvider(userId).notifier).getProfileCombinedCredit(userId: userId);
       });
       return null;
-    }, []);
+    }, [userId]);
 
     final type = ['All', 'Tv', 'Movie'];
 
@@ -291,7 +291,7 @@ class ProfileScreen extends HookConsumerWidget {
                                                     if (index == 2) {
                                                       type = ProfileCombinedCreditType.movie;
                                                     }
-                                                    ref.read(profileCombinedCreditProvider.notifier).getProfileCombinedCredit(userId: userId, type: type);
+                                                    ref.read(profileCombinedCreditProvider(userId).notifier).filterCombinedCredit(type: type);
                                                   },
                                                   borderRadius: BorderRadius.circular(30),
                                                   child: Center(
@@ -365,7 +365,7 @@ class ProfileScreen extends HookConsumerWidget {
                                             )
                                           ),
                                           MovieText(
-                                            title: '${(combinedCastCredit[index].totalCredit).padLeft(2, ' ')} Credits',
+                                            title: '${(combinedCastCredit[index].totalCredit).padRight(2, ' ')} Credits',
                                             style: theme.titleSmall?.copyWith(
                                               fontSize: 10,
                                               color: MovieColors.grey
