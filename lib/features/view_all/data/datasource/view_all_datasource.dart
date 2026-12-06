@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:riverpod/riverpod.dart';
+import '../../../../core/utils/app_utils.dart';
 import '/core/network/dio_provider.dart';
 import '../../../movie/data/models/trending_movies_model.dart';
 abstract class ViewAllDatasource {
@@ -25,7 +26,8 @@ class ViewAllDatasourceImp implements ViewAllDatasource {
         'page': page
       });
       if (response.statusCode == 200) {
-        return TrendingMoviesResponse.fromJson(response.data);
+        // return TrendingMoviesResponse.fromJson(response.data);
+        return await AppUtils.parseResponse(response.data, TrendingMoviesResponse.fromJson);
       } else {
         throw Exception();
       }

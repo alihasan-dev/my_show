@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:my_show/core/utils/app_extension_method.dart';
+import '../../../../core/utils/app_utils.dart';
 import '/core/network/api_end_points.dart';
 import '/core/network/dio_provider.dart';
 import '/features/movie/data/models/trending_movies_model.dart';
@@ -49,7 +50,8 @@ class MovieDetailsRemoteDatasourceImp implements MovieDetailsRemoteDatasource {
     try {
       final response = await dioClient.get('${ApiEndPoints.movieDetails}$type/$id');
       if (response.statusCode == 200) {
-        return MovieDetailsModel.fromJson(response.data);
+        // return MovieDetailsModel.fromJson(response.data);
+        return await AppUtils.parseResponse(response.data, MovieDetailsModel.fromJson);
       }
       throw Exception();
     } catch (e) {
@@ -62,7 +64,8 @@ class MovieDetailsRemoteDatasourceImp implements MovieDetailsRemoteDatasource {
     try {
       final response = await dioClient.get('/3/$type/$id/credits');
       if (response.statusCode == 200) {
-        return CastModel.fromJson(response.data);
+        // return CastModel.fromJson(response.data);
+        return await AppUtils.parseResponse(response.data, CastModel.fromJson);
       }
       throw Exception();
     } catch (e) {
@@ -75,7 +78,8 @@ class MovieDetailsRemoteDatasourceImp implements MovieDetailsRemoteDatasource {
     try {
       final response = await dioClient.get('/3/$type/$id/recommendations');
       if (response.statusCode == 200) {
-        return TrendingMoviesResponse.fromJson(response.data);
+        // return TrendingMoviesResponse.fromJson(response.data);
+        return await AppUtils.parseResponse(response.data, TrendingMoviesResponse.fromJson);
       }
       throw Exception();
     } catch (e) {
@@ -88,7 +92,8 @@ class MovieDetailsRemoteDatasourceImp implements MovieDetailsRemoteDatasource {
     try {
       final response = await dioClient.get('/3/$type/$id/keywords');
       if (response.statusCode == 200) {
-        return MovieKeywordModel.fromJson(response.data);
+        // return MovieKeywordModel.fromJson(response.data);
+        return await AppUtils.parseResponse(response.data, MovieKeywordModel.fromJson);
       }
       throw Exception();
     } catch (e) {
@@ -101,7 +106,8 @@ class MovieDetailsRemoteDatasourceImp implements MovieDetailsRemoteDatasource {
     try {
       final response = await dioClient.get('/3/$type/$id/videos');
       if (response.statusCode == 200) {
-        return VideoModel.fromJson(response.data);
+        // return VideoModel.fromJson(response.data);
+        return await AppUtils.parseResponse(response.data, VideoModel.fromJson);
       }
       throw Exception();
     } catch (e) {
@@ -124,7 +130,8 @@ class MovieDetailsRemoteDatasourceImp implements MovieDetailsRemoteDatasource {
         options: Options(headers: {'Accept': 'application/json'})
       );
       if (response.statusCode == 200) {
-        return AwardModel.fromJson(response.data);
+        return await AppUtils.parseResponse(response.data, AwardModel.fromJson);
+        // return AwardModel.fromJson(response.data);
       }
       throw Exception();
     } catch (e) {
@@ -137,7 +144,8 @@ class MovieDetailsRemoteDatasourceImp implements MovieDetailsRemoteDatasource {
     try {
       final response = await dioClient.get('/3/$type/$id/watch/providers');
       if (response.statusCode == 200) {
-        return WatchProviderModel.fromJson(response.data);
+        // return WatchProviderModel.fromJson(response.data);
+        return await AppUtils.parseResponse(response.data, WatchProviderModel.fromJson);
       }
       throw Exception();
     } catch (e) {
@@ -150,7 +158,8 @@ class MovieDetailsRemoteDatasourceImp implements MovieDetailsRemoteDatasource {
     try {
       final response = await dioClient.get('${ApiEndPoints.movieDetails}movie/$id/release_dates');
       if (response.statusCode == 200) {
-        return ReleaseDatesModel.fromJson(response.data);
+        // return ReleaseDatesModel.fromJson(response.data);
+        return await AppUtils.parseResponse(response.data, ReleaseDatesModel.fromJson);
       }
       throw Exception();
     } catch (e) {
@@ -163,7 +172,8 @@ class MovieDetailsRemoteDatasourceImp implements MovieDetailsRemoteDatasource {
     try {
       final response = await dioClient.get('${ApiEndPoints.movieDetails}tv/$id/season/$seasonNumber/episode/$episodeNumber?language=en-US');
       if (response.statusCode == 200) {
-        return EpisodeDetailsModel.fromJson(response.data);
+        // return EpisodeDetailsModel.fromJson(response.data);
+        return await AppUtils.parseResponse(response.data, EpisodeDetailsModel.fromJson);
       }
       throw Exception();
     } catch (e) {
@@ -176,7 +186,8 @@ class MovieDetailsRemoteDatasourceImp implements MovieDetailsRemoteDatasource {
     try {
       final response = await dioClient.get('${ApiEndPoints.movieDetails}tv/$id/season/$seasonNumber?language=en-US');
       if (response.statusCode == 200) {
-        return SeasonDetailsModel.fromJson(response.data);
+        // return SeasonDetailsModel.fromJson(response.data);
+        return await AppUtils.parseResponse(response.data, SeasonDetailsModel.fromJson);
       }
       throw Exception();
     } catch (e) {

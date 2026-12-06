@@ -569,7 +569,7 @@ class MovieDetailsScreen extends HookConsumerWidget {
                                                     ],
                                                     if (item.episodeCount != null) ...[
                                                       MovieText(
-                                                        title: 'Episode • ${item.episodeCount!.toString()}',
+                                                        title: 'Episode - ${item.episodeCount!.toString()}',
                                                         style: theme.labelMedium?.copyWith(
                                                           color: MovieColors.grey
                                                         ),

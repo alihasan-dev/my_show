@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import '../../../../core/utils/app_utils.dart';
 import '../models/review_model.dart';
 import '/core/network/dio_provider.dart';
 
@@ -18,7 +19,8 @@ class ReviewRemoteDatasourceImp implements ReviewRemoteDatasource {
     try {
       final response = await dioClient.get('/3/$type/$id/reviews?language=en-US&page=$page');
       if (response.statusCode == 200) {
-        return ReviewModel.fromJson(response.data);
+        // return ReviewModel.fromJson(response.data);
+        return await AppUtils.parseResponse(response.data, ReviewModel.fromJson);
       }
       throw Exception();
     } catch (e) {

@@ -255,7 +255,7 @@ class ProfileScreen extends HookConsumerWidget {
                                     child: Stack(
                                       children: [
                                         AnimatedPositioned(
-                                          duration: const Duration(milliseconds: 650),
+                                          duration: const Duration(milliseconds: 500),
                                           curve: Curves.linear,
                                           left: selectedPos.value == 0
                                           ? 0
@@ -293,7 +293,7 @@ class ProfileScreen extends HookConsumerWidget {
                                                     }
                                                     ref.read(profileCombinedCreditProvider(userId).notifier).filterCombinedCredit(type: type);
                                                   },
-                                                  borderRadius: BorderRadius.circular(30),
+                                                  borderRadius: BorderRadius.circular(4),
                                                   child: Center(
                                                     child: MovieText(
                                                       title: item,
@@ -301,9 +301,9 @@ class ProfileScreen extends HookConsumerWidget {
                                                         color: selectedPos.value == index
                                                         ?MovieColors.black
                                                         :MovieColors.grey,
-                                                        fontWeight: selectedPos.value == index
-                                                        ? FontWeight.w600
-                                                        : FontWeight.w500,
+                                                        // fontWeight: selectedPos.value == index
+                                                        // ? FontWeight.w600
+                                                        // : FontWeight.w500,
                                                         fontSize: 13
                                                       ),
                                                     ),
@@ -359,7 +359,9 @@ class ProfileScreen extends HookConsumerWidget {
                                         mainAxisSize: MainAxisSize.min,
                                         children: [
                                           MovieText(
-                                            title: combinedCastCredit[index].year,
+                                            title: combinedCastCredit[index].year == 'NA'
+                                            ? '--'
+                                            : combinedCastCredit[index].year,
                                             style: theme.titleMedium?.copyWith(
                                               fontSize: 12
                                             )
