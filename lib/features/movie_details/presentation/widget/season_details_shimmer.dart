@@ -21,8 +21,6 @@ class SeasonDetailsShimmer extends StatelessWidget {
         highlightColor: _highlightColor,
         period: const Duration(milliseconds: 1500),
         child: ListView(
-          // crossAxisAlignment: CrossAxisAlignment.start,
-          // mainAxisSize: MainAxisSize.min,
           padding: const EdgeInsets.symmetric(horizontal: 14.0),
           shrinkWrap: true,
           children: [

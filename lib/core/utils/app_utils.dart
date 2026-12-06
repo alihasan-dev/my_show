@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:my_show/core/utils/app_enums.dart';
 
 abstract class AppUtils {
@@ -23,4 +24,31 @@ abstract class AppUtils {
       return 380.0; 
     }
   }
+
+  // Top-level function that runs inside compute
+  static T _parseInIsolate<T>(_ParserArgs<T> args) {
+    return args.fromJson(args.data);
+  }
+
+  // Common reusable function
+  static Future<T> parseResponse<T>(
+    dynamic responseData,
+    T Function(Map<String, dynamic> json) fromJson,
+  ) {
+    return compute(
+      _parseInIsolate<T>,
+      _ParserArgs<T>(responseData as Map<String, dynamic>, fromJson),
+    );
+  }
+  
 }
+
+class _ParserArgs<T> {
+  final Map<String, dynamic> data;
+  final T Function(Map<String, dynamic> json) fromJson;
+
+  _ParserArgs(this.data, this.fromJson);
+}
+
+
+

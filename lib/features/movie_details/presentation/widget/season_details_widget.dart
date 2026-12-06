@@ -217,7 +217,7 @@ class SeasonDetailsWidget extends HookConsumerWidget {
                                         ],
                                         if (episodeItem.episodeNumber != null) ...[
                                           MovieText(
-                                            title: 'Episode • ${episodeItem.episodeNumber!.toString()}',
+                                            title: 'Episode - ${episodeItem.episodeNumber!.toString()}',
                                             style: theme.labelSmall?.copyWith(
                                               color: MovieColors.grey,
                                               fontSize: 11
@@ -247,8 +247,8 @@ class SeasonDetailsWidget extends HookConsumerWidget {
                           ),
                         );
                       }
-                    )
-                  )
+                    ),
+                  ),
                 ],
               ),
             );

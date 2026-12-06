@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import '../../../../core/utils/app_utils.dart';
 import '/core/network/dio_provider.dart';
 import '/core/utils/custom_exception.dart';
 import '/features/tv/data/models/trending_tv_show_model.dart';
@@ -29,7 +30,8 @@ class TvShowDataSourceImp implements TvShowDataSource {
     try {
       final response = await apiClient.get('/3/trending/tv/day');
       if (response.statusCode == 200) {
-        return TrendingTVShowModel.fromJson(response.data);
+        // return TrendingTVShowModel.fromJson(response.data);
+        return await AppUtils.parseResponse(response.data, TrendingTVShowModel.fromJson);
       }
       throw CustomFailureException(message: 'Something went wrong');
     } catch (e) {
@@ -42,7 +44,8 @@ class TvShowDataSourceImp implements TvShowDataSource {
     try {
       final response = await apiClient.get('/3/tv/on_the_air');
       if (response.statusCode == 200) {
-        return TrendingTVShowModel.fromJson(response.data);
+        // return TrendingTVShowModel.fromJson(response.data);
+        return await AppUtils.parseResponse(response.data, TrendingTVShowModel.fromJson);
       }
       throw CustomFailureException(message: 'Something went wrong');
     } catch (e) {
@@ -55,7 +58,8 @@ class TvShowDataSourceImp implements TvShowDataSource {
     try {
       final response = await apiClient.get('/3/tv/popular');
       if (response.statusCode == 200) {
-        return TrendingTVShowModel.fromJson(response.data);
+        // return TrendingTVShowModel.fromJson(response.data);
+        return await AppUtils.parseResponse(response.data, TrendingTVShowModel.fromJson);
       }
       throw CustomFailureException(message: 'Something went wrong');
     } catch (e) {
@@ -68,7 +72,8 @@ class TvShowDataSourceImp implements TvShowDataSource {
     try {
       final response = await apiClient.get('/3/tv/top_rated');
       if (response.statusCode == 200) {
-        return TrendingTVShowModel.fromJson(response.data);
+        // return TrendingTVShowModel.fromJson(response.data);
+        return await AppUtils.parseResponse(response.data, TrendingTVShowModel.fromJson);
       }
       throw CustomFailureException(message: 'Something went wrong');
     } catch (e) {
@@ -81,7 +86,8 @@ class TvShowDataSourceImp implements TvShowDataSource {
     try {
       final response = await apiClient.get('/3/tv/airing_today');
       if (response.statusCode == 200) {
-        return TrendingTVShowModel.fromJson(response.data);
+        // return TrendingTVShowModel.fromJson(response.data);
+        return await AppUtils.parseResponse(response.data, TrendingTVShowModel.fromJson);
       }
       throw CustomFailureException(message: 'Something went wrong');
     } catch (e) {
