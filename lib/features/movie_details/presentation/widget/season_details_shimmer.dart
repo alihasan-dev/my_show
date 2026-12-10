@@ -5,7 +5,7 @@ class SeasonDetailsShimmer extends StatelessWidget {
 
   const SeasonDetailsShimmer({
     super.key,
-    this.episodeCount = 5,
+    this.episodeCount = 8,
   });
 
   final int episodeCount;

@@ -12,7 +12,8 @@ class MovieActionWidget extends StatelessWidget {
     this.padding,
     this.style,
     this.backgroundColor,
-    this.iconSize
+    this.iconSize,
+    this.spacing
   });
 
   final IconData? icon;
@@ -23,6 +24,7 @@ class MovieActionWidget extends StatelessWidget {
   final TextStyle? style;
   final double? iconSize;
   final Color? backgroundColor;
+  final double? spacing;
 
   @override
   Widget build(BuildContext context) {
@@ -39,7 +41,7 @@ class MovieActionWidget extends StatelessWidget {
           shape: StadiumBorder()
         ),
         child: Row(
-          spacing: 6,
+          spacing: spacing ?? 6,
           mainAxisSize: MainAxisSize.min,
           children: [
             if (icon != null) ...[

@@ -888,27 +888,47 @@ class MovieDetailsScreen extends HookConsumerWidget {
 
   Future<void> showSeasonDetailsDialog(BuildContext context, {int? season}) async {
     if (id.isBlank || (season ?? -1).isNegative || !context.mounted) return;
-    showGeneralDialog(
-      context: context, 
-      barrierDismissible: true,
-      barrierLabel: 'close',
-      pageBuilder: (_, a1, _) => ScaleTransition(
-        scale: Tween<double>(begin: 0.8, end: 1.0).animate(a1),
-        child: AlertDialog(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-          insetPadding: const EdgeInsets.all(14),
-          contentPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
-          content: SizedBox(
-            height: 600,
-            width: 600,
-            child: SeasonDetailsWidget(
-              seasonId: id,
-              seasonNumber: season.toString(),
+    if (kIsWeb || kIsWasm) {
+      showGeneralDialog(
+        context: context, 
+        barrierDismissible: true,
+        barrierLabel: 'close',
+        pageBuilder: (_, a1, _) => ScaleTransition(
+          scale: Tween<double>(begin: 0.8, end: 1.0).animate(a1),
+          child: AlertDialog(
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+            insetPadding: const EdgeInsets.all(14),
+            contentPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+            content: SizedBox(
+              height: 600,
+              width: 600,
+              child: SeasonDetailsWidget(
+                seasonId: id,
+                seasonNumber: season.toString(),
+              ),
             ),
           ),
         ),
-      ),
-    );
+      );
+    } else {
+      showModalBottomSheet(
+        context: context, 
+        isScrollControlled: true,
+        constraints: BoxConstraints(
+          maxHeight: MediaQuery.of(context).size.height * 0.62
+        ),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(20),
+            topRight: Radius.circular(20)
+          )
+        ),
+        builder: (_) => SeasonDetailsWidget(
+          seasonId: id,
+          seasonNumber: season.toString(),
+        )
+      );
+    }
   }
 
 }

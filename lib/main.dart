@@ -95,6 +95,7 @@ class MyApp extends StatelessWidget {
             TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
           }
         ),
+        fontFamily: 'SanFrancisco'
       ),
       routerConfig: AppRoutes.routes,
     );

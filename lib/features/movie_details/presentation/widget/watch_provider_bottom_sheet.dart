@@ -49,7 +49,7 @@ class WatchProviderBottomSheet extends HookConsumerWidget {
                   style: theme.titleMedium?.copyWith(
                     color: MovieColors.textPrimary,
                     fontSize: 18,
-                    fontWeight: FontWeight.w600
+                    fontWeight: FontWeight.w500
                   ),
                 ),
               ),
@@ -72,43 +72,6 @@ class WatchProviderBottomSheet extends HookConsumerWidget {
                     label: 'STREAM',
                     providerList: watchProvider!.watchRegion!.flatrate ?? []
                   )
-                  // MovieText(
-                  //   title: 'STREAM',
-                  //   style: theme.bodyMedium?.copyWith(
-                  //     fontSize: 13,
-                  //     color: MovieColors.textPrimary
-                  //   ),
-                  // ),
-                  // SizedBox(height: mobileView ? 10 : 7),
-                  // SizedBox(
-                  //   height: 95,
-                  //   child: ListView.separated(
-                  //     shrinkWrap: true,
-                  //     scrollDirection: Axis.horizontal,
-                  //     itemCount: watchProvider!.watchRegion!.flatrate!.length,
-                  //     itemBuilder: (_, index) {
-                  //       final item = watchProvider!.watchRegion!.flatrate![index];
-                  //       return MovieCastBanner(
-                  //         height: 52,
-                  //         width: 52,
-                  //         radius: 12,
-                  //         imagePath: item.logoPath!.generateImageURL,
-                  //         subTitle: item.providerName ?? '',
-                  //         errorIconSize: ImageErrorIconSize.small,
-                  //         padding: EdgeInsets.symmetric(
-                  //           vertical: 5,
-                  //           horizontal: 1
-                  //         ),
-                  //         textAlign: TextAlign.center,
-                  //         textStyle: theme.bodySmall?.copyWith(
-                  //           fontSize: 10,
-                  //           color: MovieColors.textSecondary
-                  //         ),
-                  //       );
-                  //     },
-                  //     separatorBuilder: (_, _) => SizedBox(width: 16),
-                  //   ),
-                  // ),
                 ],
                 if ((watchProvider?.watchRegion?.free ?? []).isNotEmpty) ...[
                   SizedBox(height: mobileView ? 4 : 10),
@@ -118,43 +81,6 @@ class WatchProviderBottomSheet extends HookConsumerWidget {
                     label: 'FREE',
                     providerList: watchProvider!.watchRegion!.free ?? []
                   )
-                  // MovieText(
-                  //   title: 'FREE',
-                  //   style: theme.bodyMedium?.copyWith(
-                  //     fontSize: 13,
-                  //     color: MovieColors.textPrimary
-                  //   ),
-                  // ),
-                  // SizedBox(height: mobileView ? 10 : 7),
-                  // SizedBox(
-                  //   height: 95,
-                  //   child: ListView.separated(
-                  //     shrinkWrap: true,
-                  //     scrollDirection: Axis.horizontal,
-                  //     itemCount: watchProvider!.watchRegion!.free!.length,
-                  //     itemBuilder: (_, index) {
-                  //       final item = watchProvider!.watchRegion!.free![index];
-                  //       return MovieCastBanner(
-                  //         height: 52,
-                  //         width: 52,
-                  //         radius: 12,
-                  //         imagePath: item.logoPath!.generateImageURL,
-                  //         subTitle: item.providerName ?? '',
-                  //         errorIconSize: ImageErrorIconSize.small,
-                  //         padding: EdgeInsets.symmetric(
-                  //           vertical: 5,
-                  //           horizontal: 1
-                  //         ),
-                  //         textAlign: TextAlign.center,
-                  //         textStyle: theme.bodySmall?.copyWith(
-                  //           fontSize: 10,
-                  //           color: MovieColors.textSecondary
-                  //         ),
-                  //       );
-                  //     },
-                  //     separatorBuilder: (_, _) => SizedBox(width: 16),
-                  //   ),
-                  // ),
                 ],
                 if ((watchProvider?.watchRegion?.rent ?? []).isNotEmpty) ...[
                   SizedBox(height: mobileView ? 4 : 10),
@@ -164,43 +90,6 @@ class WatchProviderBottomSheet extends HookConsumerWidget {
                     label: 'RENT',
                     providerList: watchProvider!.watchRegion!.rent ?? []
                   )
-                  // MovieText(
-                  //   title: 'RENT',
-                  //   style: theme.bodyMedium?.copyWith(
-                  //     fontSize: 13,
-                  //     color: MovieColors.textPrimary
-                  //   ),
-                  // ),
-                  // SizedBox(height: mobileView ? 10 : 7),
-                  // SizedBox(
-                  //   height: 95,
-                  //   child: ListView.separated(
-                  //     shrinkWrap: true,
-                  //     scrollDirection: Axis.horizontal,
-                  //     itemCount: watchProvider!.watchRegion!.rent!.length,
-                  //     itemBuilder: (_, index) {
-                  //       final item = watchProvider!.watchRegion!.rent![index];
-                  //       return MovieCastBanner(
-                  //         height: 52,
-                  //         width: 52,
-                  //         radius: 12,
-                  //         imagePath: item.logoPath!.generateImageURL,
-                  //         subTitle: item.providerName ?? '',
-                  //         errorIconSize: ImageErrorIconSize.small,
-                  //         padding: EdgeInsets.symmetric(
-                  //           vertical: 5,
-                  //           horizontal: 1
-                  //         ),
-                  //         textAlign: TextAlign.center,
-                  //         textStyle: theme.bodySmall?.copyWith(
-                  //           fontSize: 10,
-                  //           color: MovieColors.textSecondary
-                  //         ),
-                  //       );
-                  //     },
-                  //     separatorBuilder: (_, _) => SizedBox(width: 16),
-                  //   ),
-                  // )
                 ],
                 if ((watchProvider?.watchRegion?.buy ?? []).isNotEmpty) ...[
                   SizedBox(height: mobileView ? 4 : 10),
@@ -210,43 +99,6 @@ class WatchProviderBottomSheet extends HookConsumerWidget {
                     label: 'BUY',
                     providerList: watchProvider!.watchRegion!.buy ?? []
                   )
-                  // MovieText(
-                  //   title: 'BUY',
-                  //   style: theme.bodyMedium?.copyWith(
-                  //     fontSize: 13,
-                  //     color: MovieColors.textPrimary
-                  //   ),
-                  // ),
-                  // SizedBox(height: mobileView ? 10 : 7),
-                  // SizedBox(
-                  //   height: 95,
-                  //   child: ListView.separated(
-                  //     shrinkWrap: true,
-                  //     scrollDirection: Axis.horizontal,
-                  //     itemCount: watchProvider!.watchRegion!.buy!.length,
-                  //     itemBuilder: (_, index) {
-                  //       final item = watchProvider!.watchRegion!.buy![index];
-                  //       return MovieCastBanner(
-                  //         height: 52,
-                  //         width: 52,
-                  //         radius: 12,
-                  //         imagePath: item.logoPath!.generateImageURL,
-                  //         subTitle: item.providerName ?? '',
-                  //         errorIconSize: ImageErrorIconSize.small,
-                  //         padding: EdgeInsets.symmetric(
-                  //           vertical: 5,
-                  //           horizontal: 1
-                  //         ),
-                  //         textAlign: TextAlign.center,
-                  //         textStyle: theme.bodySmall?.copyWith(
-                  //           fontSize: 10,
-                  //           color: MovieColors.textSecondary
-                  //         ),
-                  //       );
-                  //     },
-                  //     separatorBuilder: (_, _) => SizedBox(width: 16),
-                  //   ),
-                  // )
                 ],
                 SizedBox(height: 20),
               ],

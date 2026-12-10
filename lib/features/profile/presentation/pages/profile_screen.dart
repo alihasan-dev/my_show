@@ -255,7 +255,7 @@ class ProfileScreen extends HookConsumerWidget {
                                     child: Stack(
                                       children: [
                                         AnimatedPositioned(
-                                          duration: const Duration(milliseconds: 500),
+                                          duration: const Duration(milliseconds: 400),
                                           curve: Curves.linear,
                                           left: selectedPos.value == 0
                                           ? 0
@@ -301,9 +301,6 @@ class ProfileScreen extends HookConsumerWidget {
                                                         color: selectedPos.value == index
                                                         ?MovieColors.black
                                                         :MovieColors.grey,
-                                                        // fontWeight: selectedPos.value == index
-                                                        // ? FontWeight.w600
-                                                        // : FontWeight.w500,
                                                         fontSize: 13
                                                       ),
                                                     ),
@@ -318,8 +315,6 @@ class ProfileScreen extends HookConsumerWidget {
                                   )
                                 ],
                               ),
-                              ///horizontal time line
-                              //
                               SizedBox(height: 20),
                               for (int index = 0; index < combinedCastCredit.length; index++)
                                 SizedBox(
@@ -360,10 +355,13 @@ class ProfileScreen extends HookConsumerWidget {
                                         children: [
                                           MovieText(
                                             title: combinedCastCredit[index].year == 'NA'
-                                            ? '--'
+                                            ? 'Next'
                                             : combinedCastCredit[index].year,
                                             style: theme.titleMedium?.copyWith(
-                                              fontSize: 12
+                                              fontSize: 12,
+                                              color: combinedCastCredit[index].year == 'NA'
+                                              ? MovieColors.greenAccent
+                                              : null
                                             )
                                           ),
                                           MovieText(
@@ -371,8 +369,8 @@ class ProfileScreen extends HookConsumerWidget {
                                             style: theme.titleSmall?.copyWith(
                                               fontSize: 10,
                                               color: MovieColors.grey
-                                            )
-                                          )
+                                            ),
+                                          ),
                                         ],
                                       ),
                                       SizedBox(width: 18),
@@ -442,12 +440,6 @@ class ProfileScreen extends HookConsumerWidget {
                                                               overflow: TextOverflow.ellipsis,
                                                             ),
                                                             const SizedBox(height: 5),
-                                                            // MovieText(
-                                                            //   title: item.releaseDate!.formatDOB(hideYrs: true),
-                                                            //   style: theme.labelMedium?.copyWith(
-                                                            //     color: MovieColors.grey
-                                                            //   ),
-                                                            // ),
                                                             Container(
                                                               padding: const EdgeInsets.symmetric(
                                                                 horizontal: 10,
@@ -477,19 +469,6 @@ class ProfileScreen extends HookConsumerWidget {
                                                                 ),
                                                               ),
                                                             ],
-                                                            // const Spacer(),
-                                                            // Expanded(
-                                                            //   child: MovieText(
-                                                            //     title: (item.overview ?? '').isBlank
-                                                            //     ? '-'
-                                                            //     : item.overview ?? '',
-                                                            //     overflow: TextOverflow.ellipsis,
-                                                            //     maxLine: 1,
-                                                            //     style: theme.labelMedium?.copyWith(
-                                                            //       color: MovieColors.grey
-                                                            //     ),
-                                                            //   ),
-                                                            // ),
                                                           ],
                                                         ),
                                                       ),
