@@ -1,11 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-// import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-// import '../../../../features/movie_details/presentation/provider/episode_details_provider.dart';
-// import '../../../../features/movie_details/presentation/provider/params/episode_details_param.dart';
-// import '../../../../features/movie_details/presentation/widget/episode_details_shimmer_widget.dart' show EpisodeDetailsShimmer;
 import '../../../../core/routes/app_routes.dart';
 import '../../../../core/widgets/movie_cast_banner.dart';
 import '../../../../core/widgets/movie_text.dart';
@@ -19,15 +15,11 @@ class EpisodeDetailsWidget extends HookConsumerWidget {
   
   final String seasonId;
   final String seasonNumber;
-  // final String episodeNumber;
-  // final String episodeName;
   final EpisodeEntity episodeDetails;
   
   const new({
     required this.seasonId,
     required this.seasonNumber,
-    // required this.episodeNumber,
-    // required this.episodeName,
     required this.episodeDetails,
     super.key
   });
@@ -64,34 +56,42 @@ class EpisodeDetailsWidget extends HookConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          SizedBox(height: 8),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Padding(
-                padding: const EdgeInsets.only(left: 20.0),
-                child: MovieText(
-                  title: episodeDetails.name ?? '',
-                  style: theme.bodyMedium?.copyWith(
-                    color: MovieColors.textPrimary,
-                    fontSize: 18,
-                    fontWeight: FontWeight.w500
+          SizedBox(height: 18),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20.0),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: MovieText(
+                    title: episodeDetails.name ?? '',
+                    style: theme.bodyMedium?.copyWith(
+                      color: MovieColors.textPrimary,
+                      fontSize: 18,
+                      fontWeight: FontWeight.w500
+                    ),
                   ),
                 ),
-              ),
-              Transform.translate(
-                offset: Offset(-6, 0),
-                child: CloseButton()
-              ),
-            ],
+                InkWell(
+                  onTap: () => context.pop(),
+                  child: Icon(Icons.clear)
+                ),
+              ],
+            ),
           ),
+          SizedBox(height: 12),
           Expanded(
             child: ListView(
               shrinkWrap: true,
               padding: const EdgeInsets.symmetric(horizontal: 20),
               children: [
-                MovieImageWidget(imagePath: episodeDetails.stillPath!.generateImageURL),
-                SizedBox(height: 12),
+                if (!(episodeDetails.stillPath ?? '').isBlank) ...[
+                  MovieImageWidget(
+                    imagePath: episodeDetails.stillPath!.generateImageURL
+                  ),
+                  SizedBox(height: 12),
+                ],
                 Row(
                   spacing:8,
                   children: [
@@ -185,12 +185,6 @@ class EpisodeDetailsWidget extends HookConsumerWidget {
               ],
             ),
           ),
-          // episodeDetails.when(
-          //   data: (data) {
-          //   }, 
-          //   error: (_, _) => Center(child: Text('Error')), 
-          //   loading: () => EpisodeDetailsShimmer()
-          // ),
           SizedBox(height: 20)
         ],
       ),

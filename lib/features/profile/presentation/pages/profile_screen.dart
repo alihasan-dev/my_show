@@ -2,8 +2,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import '../../../../core/utils/app_utils.dart';
-import '../provider/profile_combined_credit_provider.dart';
 import '../widgets/profile_id_widget.dart';
 import '../widgets/profile_info_title.dart';
 import '../provider/credit_tv_provider.dart';
@@ -11,8 +9,10 @@ import '../widgets/profile_shimmer_loader.dart';
 import '../provider/credit_movies_provider.dart';
 import '../provider/profile_details_provider.dart';
 import '../provider/profile_external_id_provider.dart';
+import '../provider/profile_combined_credit_provider.dart';
 import '../../domain/entities/profile_details_entity.dart';
 import '../../domain/entities/profile_external_id_entity.dart';
+import '../../../../core/utils/app_utils.dart';
 import '../../../../core/utils/app_enums.dart';
 import '../../../../core/routes/app_routes.dart';
 import '../../../../core/widgets/movie_text.dart';
@@ -41,7 +41,8 @@ class ProfileScreen extends HookConsumerWidget {
     final creditMovieList = creditMoviesData.asData?.value.castEntity ?? [];
     final creditTvList = creditTvData.asData?.value.castEntity ?? [];
     final externalIds = profileExternalIds.asData?.value;
-    final combinedCastCredit = profileCombinedCredit.asData?.value ?? [];
+    final isCombineCreditHidden = profileCombinedCredit.asData?.value.hide ?? true;
+    final combinedCastCredit = profileCombinedCredit.asData?.value.profileCombinedCreditEntityList ?? [];
     final selectedPos = useState<int>(0);
 
     creditMovieList.sort((a, b) {
@@ -77,7 +78,7 @@ class ProfileScreen extends HookConsumerWidget {
       return null;
     }, [userId]);
 
-    final type = ['All', 'Tv', 'Movie'];
+    final combinedCreditLabelList = ['All', 'Tv', 'Movie'];
 
     return Scaffold(
       body: SafeArea(
@@ -232,7 +233,7 @@ class ProfileScreen extends HookConsumerWidget {
                               ),
                             ],
                             ///cmobined cast credit list
-                            if (combinedCastCredit.isNotEmpty) ...[
+                            if (!isCombineCreditHidden) ...[
                               SizedBox(height: 10),
                               Row(
                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -275,9 +276,9 @@ class ProfileScreen extends HookConsumerWidget {
                                         ),
                                         Row(
                                           children: List.generate(
-                                            type.length,
+                                            combinedCreditLabelList.length,
                                             (index) {
-                                              final item = type[index];
+                                              final item = combinedCreditLabelList[index];
                                               return SizedBox(
                                                 width: 60,
                                                 height: 30,
@@ -296,7 +297,7 @@ class ProfileScreen extends HookConsumerWidget {
                                                   borderRadius: BorderRadius.circular(4),
                                                   child: Center(
                                                     child: MovieText(
-                                                      title: item,
+                                                      title: item.toUpperCase(),
                                                       style: theme.bodyMedium?.copyWith(
                                                         color: selectedPos.value == index
                                                         ?MovieColors.black
@@ -311,11 +312,24 @@ class ProfileScreen extends HookConsumerWidget {
                                           ),
                                         ),
                                       ],
-                                    )
-                                  )
+                                    ),
+                                  ),
                                 ],
                               ),
-                              SizedBox(height: 20),
+                              SizedBox(
+                                height: combinedCastCredit.isEmpty
+                                ? 10
+                                : 20
+                              ),
+                              if (combinedCastCredit.isEmpty) ...[
+                                MovieText(
+                                  title: selectedPos.value == 0
+                                  ? 'No cast credit found'
+                                  : selectedPos.value == 1
+                                    ? 'No cast credit found for tv'
+                                    : 'No cast credit found for movie'
+                                )
+                              ],
                               for (int index = 0; index < combinedCastCredit.length; index++)
                                 SizedBox(
                                   height: 110,
@@ -331,7 +345,7 @@ class ProfileScreen extends HookConsumerWidget {
                                               color: index == 0
                                               ? MovieColors.transparent
                                               : MovieColors.primaryColor
-                                            )
+                                            ),
                                           ),
                                           Icon(
                                             Icons.radio_button_checked, 
@@ -344,7 +358,7 @@ class ProfileScreen extends HookConsumerWidget {
                                               color: index == combinedCastCredit.length - 1
                                               ? MovieColors.transparent
                                               : MovieColors.primaryColor
-                                            )
+                                            ),
                                           ),
                                         ],
                                       ),

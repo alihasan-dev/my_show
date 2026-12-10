@@ -281,7 +281,15 @@ class SeasonDetailsWidget extends HookConsumerWidget {
   }
 
   Future<void> showEpisodeDetailsDialog(BuildContext context, EpisodeEntity? episodeDetails) async {
-    if (seasonId.isBlank || seasonNumber.isBlank || episodeDetails == null || !context.mounted) return;
+    if (
+      seasonId.isBlank || 
+      seasonNumber.isBlank || 
+      episodeDetails == null || 
+      (episodeDetails.guestStars ?? []).isEmpty ||
+      !context.mounted
+    ) {
+      return;
+    }
     if (kIsWeb || kIsWasm) {
       ////TODO
       // showGeneralDialog(
@@ -322,8 +330,6 @@ class SeasonDetailsWidget extends HookConsumerWidget {
           seasonId: seasonId,
           seasonNumber: seasonNumber,
           episodeDetails: episodeDetails,
-          // episodeNumber: episode.toString(),
-          // episodeName: episodeName ?? ''
         )
       );
     }

@@ -1,5 +1,4 @@
-import 'package:my_show/features/profile/domain/entities/combined_credit_entity.dart';
-
+import '../../../../features/profile/domain/entities/combined_credit_entity.dart';
 class ProfileCombinedCreditEntity {
   String year;
   String totalCredit;
@@ -9,5 +8,15 @@ class ProfileCombinedCreditEntity {
     this.year = '',
     this.totalCredit = '',
     this.castCrewEntity = const []
+  });
+}
+
+class CombineCreditEntity {
+  bool hide;
+  List<ProfileCombinedCreditEntity> profileCombinedCreditEntityList;
+
+  CombineCreditEntity({
+    this.hide = true,
+    this.profileCombinedCreditEntityList = const []
   });
 }

@@ -6,7 +6,6 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:my_show/core/utils/app_enums.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import '../../../../core/utils/app_utils.dart';
 import '../provider/movie_favourite_provider.dart';
 import '../provider/movie_watchlist_provider.dart';
 import '../widget/genres_widget.dart';
@@ -24,6 +23,7 @@ import '../widget/watch_provider_bottom_sheet.dart';
 import '../widget/movie_details_shimmer_widget.dart';
 import '../../domain/entities/video_entity.dart';
 import '../../domain/entities/movie_watchlist_entity.dart';
+import '../../../../core/utils/app_utils.dart';
 import '../../../../core/routes/app_routes.dart';
 import '../../../../core/widgets/movie_text.dart';
 import '../../../../core/utils/custom_snackbar.dart';
@@ -76,7 +76,6 @@ class MovieDetailsScreen extends HookConsumerWidget {
     final hasWatchlistMarked = movieWatchlistState.value != null;
     final movieFavouriteState = ref.watch(movieFavouriteProvider);
     final hasFavouriteMarked = movieFavouriteState.value != null;
-
 
     useEffect(() {
       movieDetails.whenData((data) async {
@@ -308,7 +307,9 @@ class MovieDetailsScreen extends HookConsumerWidget {
                                                   queryParameters: {
                                                     'id': id,
                                                     'showType': type,
-                                                    'title': type == 'movie' ? movieData.title : movieData.name
+                                                    'title': type == 'movie' 
+                                                    ? movieData.title 
+                                                    : movieData.name
                                                   }
                                                 );
                                               },
@@ -325,7 +326,9 @@ class MovieDetailsScreen extends HookConsumerWidget {
                                                       builder: (_) {
                                                         return AlertDialog(
                                                           contentPadding: EdgeInsets.zero,
-                                                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+                                                          shape: RoundedRectangleBorder(
+                                                            borderRadius: BorderRadius.circular(20)
+                                                          ),
                                                           content: SizedBox(
                                                             width: 400,
                                                             height: 400,
@@ -346,7 +349,9 @@ class MovieDetailsScreen extends HookConsumerWidget {
                                                           topRight: Radius.circular(20)
                                                         )
                                                       ),
-                                                      builder: (_) => WatchProviderBottomSheet(watchProvider: movieTvWatchData)
+                                                      builder: (_) => WatchProviderBottomSheet(
+                                                        watchProvider: movieTvWatchData
+                                                      )
                                                     );
                                                   }
                                                 },
@@ -468,7 +473,7 @@ class MovieDetailsScreen extends HookConsumerWidget {
                             const SizedBox(height: 10),
                             if (type == 'tv' && (movieData.seasons ?? []).isNotEmpty) ...[
                               MovieText(
-                                title: 'Seasons',
+                                title: 'Episode Guide',
                                 style: theme.titleMedium?.copyWith(
                                   color: MovieColors.textPrimary,
                                   fontSize: 18,
@@ -693,7 +698,7 @@ class MovieDetailsScreen extends HookConsumerWidget {
                                       );
                                     },
                                   ),
-                                )
+                                ),
                               ),
                             if (!awards.value.isBlank) ...[
                               AdditionalInfoTile(
