@@ -291,28 +291,27 @@ class SeasonDetailsWidget extends HookConsumerWidget {
       return;
     }
     if (kIsWeb || kIsWasm) {
-      ////TODO
-      // showGeneralDialog(
-      //   context: context, 
-      //   barrierDismissible: true,
-      //   barrierLabel: 'close',
-      //   pageBuilder: (_, a1, _) => ScaleTransition(
-      //     scale: Tween<double>(begin: 0.8, end: 1.0).animate(a1),
-      //     child: AlertDialog(
-      //       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-      //       insetPadding: const EdgeInsets.all(14),
-      //       contentPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
-      //       content: SizedBox(
-      //         height: 600,
-      //         width: 600,
-      //         child: SeasonDetailsWidget(
-      //           seasonId: id,
-      //           seasonNumber: season.toString(),
-      //         ),
-      //       ),
-      //     ),
-      //   ),
-      // );
+      showGeneralDialog(
+        context: context, 
+        barrierDismissible: true,
+        barrierLabel: 'close',
+        pageBuilder: (_, a1, _) => ScaleTransition(
+          scale: Tween<double>(begin: 0.8, end: 1.0).animate(a1),
+          child: AlertDialog(
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+            contentPadding: EdgeInsets.zero,
+            content: SizedBox(
+              height: 600,
+              width: 600,
+              child: EpisodeDetailsWidget(
+                seasonId: seasonId,
+                seasonNumber: seasonNumber,
+                episodeDetails: episodeDetails,
+              )
+            ),
+          ),
+        ),
+      );
     } else {
       showModalBottomSheet(
         context: context, 

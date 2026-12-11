@@ -902,8 +902,7 @@ class MovieDetailsScreen extends HookConsumerWidget {
           scale: Tween<double>(begin: 0.8, end: 1.0).animate(a1),
           child: AlertDialog(
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-            insetPadding: const EdgeInsets.all(14),
-            contentPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+            contentPadding: EdgeInsets.zero,
             content: SizedBox(
               height: 600,
               width: 600,
