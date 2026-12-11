@@ -1,13 +1,11 @@
-import 'package:my_show/core/utils/app_extension_method.dart';
-import 'package:my_show/features/profile/domain/entities/combined_credit_entity.dart';
-import 'package:my_show/features/profile/domain/usecases/combined_credit_usecase.dart';
 import 'package:riverpod/legacy.dart';
 import 'package:riverpod/riverpod.dart';
-import '../../../../core/utils/app_enums.dart';
 import '../../domain/entities/profile_combine_credit_entity.dart';
-
-
-class ProfileCombinedCreditNotifier extends StateNotifier<AsyncValue<List<ProfileCombinedCreditEntity>>> {
+import '../../../../core/utils/app_enums.dart';
+import '../../../../core/utils/app_extension_method.dart';
+import '../../../../features/profile/domain/entities/combined_credit_entity.dart';
+import '../../../../features/profile/domain/usecases/combined_credit_usecase.dart';
+class ProfileCombinedCreditNotifier extends StateNotifier<AsyncValue<CombineCreditEntity>> {
 
   final CombinedCreditUsecase profileCombinedCreditUseCase;
   List<CastCrewEntity> castEntityList = [];
@@ -17,15 +15,15 @@ class ProfileCombinedCreditNotifier extends StateNotifier<AsyncValue<List<Profil
 
   Future<void> getProfileCombinedCredit({required String userId, ProfileCombinedCreditType type = ProfileCombinedCreditType.all}) async {
     final result = await profileCombinedCreditUseCase.profileCombinedCredit(userId: userId);
-      result.fold(
-        (failure) => state = AsyncValue.error(failure.message, StackTrace.current),
-        (provider) {
-          castEntityList.clear();
-          crewEntityList.clear();
-          castEntityList.addAll(provider.castEntity ?? []);
-          crewEntityList.addAll(provider.crewEntity ?? []);
-        },
-      );
+    result.fold(
+      (failure) => state = AsyncValue.error(failure.message, StackTrace.current),
+      (provider) {
+        castEntityList.clear();
+        crewEntityList.clear();
+        castEntityList.addAll(provider.castEntity ?? []);
+        crewEntityList.addAll(provider.crewEntity ?? []);
+      },
+    );
     if (castEntityList.isEmpty && crewEntityList.isEmpty) {
       state = AsyncValue.error('Unable to fetch the combine credit', StackTrace.current); 
     } else {
@@ -73,13 +71,13 @@ class ProfileCombinedCreditNotifier extends StateNotifier<AsyncValue<List<Profil
         ));
       });
       profileCreditList.sort((a, b) => b.year.compareTo(a.year));
-      state = AsyncValue.data(profileCreditList);
+      state = AsyncValue.data(CombineCreditEntity(hide: castEntityList.isEmpty, profileCombinedCreditEntityList: profileCreditList));
     }
   }
 
 }
 
-final profileCombinedCreditProvider = StateNotifierProvider.autoDispose.family<ProfileCombinedCreditNotifier, AsyncValue<List<ProfileCombinedCreditEntity>>, String>((ref, userId) {
+final profileCombinedCreditProvider = StateNotifierProvider.autoDispose.family<ProfileCombinedCreditNotifier, AsyncValue<CombineCreditEntity>, String>((ref, userId) {
   return ProfileCombinedCreditNotifier(ref.read(profileCombinedCreditUseCaseProvider));
 });
 

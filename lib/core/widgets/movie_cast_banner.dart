@@ -17,6 +17,8 @@ class MovieCastBanner extends StatelessWidget {
   final EdgeInsetsGeometry? padding;
   final TextAlign? textAlign;
   final ImageErrorIconSize? errorIconSize;
+  final double? titleFontSize;
+  final double? subTitleFontSize;
   
   const MovieCastBanner({
     this.onTap,
@@ -30,6 +32,8 @@ class MovieCastBanner extends StatelessWidget {
     this.padding,
     this.textAlign,
     this.errorIconSize,
+    this.titleFontSize,
+    this.subTitleFontSize,
     super.key
   });
 
@@ -65,7 +69,7 @@ class MovieCastBanner extends StatelessWidget {
                       maxLine: 2,
                       overflow: TextOverflow.ellipsis,
                       textAlign: textAlign,
-                      style: TextStyle(fontSize: 12, color: MovieColors.textPrimary)
+                      style: TextStyle(fontSize: titleFontSize ?? 12, color: MovieColors.textPrimary)
                     ),
                   if (!subTitle.isBlank)
                     SizedBox(
@@ -76,7 +80,7 @@ class MovieCastBanner extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         textAlign: textAlign,
                         style: textStyle ?? TextStyle(
-                          fontSize: 10, 
+                          fontSize: subTitleFontSize ?? 10, 
                           color: MovieColors.textSecondary
                         ),
                       ),

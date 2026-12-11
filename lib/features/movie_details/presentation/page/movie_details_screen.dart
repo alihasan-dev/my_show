@@ -6,7 +6,6 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:my_show/core/utils/app_enums.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import '../../../../core/utils/app_utils.dart';
 import '../provider/movie_favourite_provider.dart';
 import '../provider/movie_watchlist_provider.dart';
 import '../widget/genres_widget.dart';
@@ -24,6 +23,7 @@ import '../widget/watch_provider_bottom_sheet.dart';
 import '../widget/movie_details_shimmer_widget.dart';
 import '../../domain/entities/video_entity.dart';
 import '../../domain/entities/movie_watchlist_entity.dart';
+import '../../../../core/utils/app_utils.dart';
 import '../../../../core/routes/app_routes.dart';
 import '../../../../core/widgets/movie_text.dart';
 import '../../../../core/utils/custom_snackbar.dart';
@@ -76,7 +76,6 @@ class MovieDetailsScreen extends HookConsumerWidget {
     final hasWatchlistMarked = movieWatchlistState.value != null;
     final movieFavouriteState = ref.watch(movieFavouriteProvider);
     final hasFavouriteMarked = movieFavouriteState.value != null;
-
 
     useEffect(() {
       movieDetails.whenData((data) async {
@@ -308,7 +307,9 @@ class MovieDetailsScreen extends HookConsumerWidget {
                                                   queryParameters: {
                                                     'id': id,
                                                     'showType': type,
-                                                    'title': type == 'movie' ? movieData.title : movieData.name
+                                                    'title': type == 'movie' 
+                                                    ? movieData.title 
+                                                    : movieData.name
                                                   }
                                                 );
                                               },
@@ -325,7 +326,9 @@ class MovieDetailsScreen extends HookConsumerWidget {
                                                       builder: (_) {
                                                         return AlertDialog(
                                                           contentPadding: EdgeInsets.zero,
-                                                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+                                                          shape: RoundedRectangleBorder(
+                                                            borderRadius: BorderRadius.circular(20)
+                                                          ),
                                                           content: SizedBox(
                                                             width: 400,
                                                             height: 400,
@@ -346,7 +349,9 @@ class MovieDetailsScreen extends HookConsumerWidget {
                                                           topRight: Radius.circular(20)
                                                         )
                                                       ),
-                                                      builder: (_) => WatchProviderBottomSheet(watchProvider: movieTvWatchData)
+                                                      builder: (_) => WatchProviderBottomSheet(
+                                                        watchProvider: movieTvWatchData
+                                                      )
                                                     );
                                                   }
                                                 },
@@ -468,7 +473,7 @@ class MovieDetailsScreen extends HookConsumerWidget {
                             const SizedBox(height: 10),
                             if (type == 'tv' && (movieData.seasons ?? []).isNotEmpty) ...[
                               MovieText(
-                                title: 'Seasons',
+                                title: 'Episode Guide',
                                 style: theme.titleMedium?.copyWith(
                                   color: MovieColors.textPrimary,
                                   fontSize: 18,
@@ -489,7 +494,11 @@ class MovieDetailsScreen extends HookConsumerWidget {
                                   itemBuilder: (_, subIndex) {
                                     final item = (movieData.seasons ?? [])[(movieData.seasons ?? []).length - 1 - subIndex];
                                     return InkWell(
-                                      onTap: () => showSeasonDetailsDialog(context, season: item.seasonNumber),
+                                      onTap: () => showSeasonDetailsDialog(
+                                        context, 
+                                        season: item.seasonNumber,
+                                        mobileView: mobileView
+                                      ),
                                       borderRadius: BorderRadius.circular(8),
                                       child: Container(
                                         height: double.maxFinite,
@@ -693,7 +702,7 @@ class MovieDetailsScreen extends HookConsumerWidget {
                                       );
                                     },
                                   ),
-                                )
+                                ),
                               ),
                             if (!awards.value.isBlank) ...[
                               AdditionalInfoTile(
@@ -886,29 +895,50 @@ class MovieDetailsScreen extends HookConsumerWidget {
     );
   }
 
-  Future<void> showSeasonDetailsDialog(BuildContext context, {int? season}) async {
+  Future<void> showSeasonDetailsDialog(BuildContext context, {int? season, bool mobileView = true}) async {
     if (id.isBlank || (season ?? -1).isNegative || !context.mounted) return;
-    showGeneralDialog(
-      context: context, 
-      barrierDismissible: true,
-      barrierLabel: 'close',
-      pageBuilder: (_, a1, _) => ScaleTransition(
-        scale: Tween<double>(begin: 0.8, end: 1.0).animate(a1),
-        child: AlertDialog(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-          insetPadding: const EdgeInsets.all(14),
-          contentPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
-          content: SizedBox(
-            height: 600,
-            width: 600,
-            child: SeasonDetailsWidget(
-              seasonId: id,
-              seasonNumber: season.toString(),
+    if (kIsWeb || kIsWasm) {
+      showGeneralDialog(
+        context: context, 
+        barrierDismissible: true,
+        barrierLabel: 'close',
+        pageBuilder: (_, a1, _) => ScaleTransition(
+          scale: Tween<double>(begin: 0.8, end: 1.0).animate(a1),
+          child: AlertDialog(
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+            contentPadding: EdgeInsets.zero,
+            content: SizedBox(
+              height: 600,
+              width: 600,
+              child: SeasonDetailsWidget(
+                seasonId: id,
+                seasonNumber: season.toString(),
+                mobileView: mobileView,
+              ),
             ),
           ),
         ),
-      ),
-    );
+      );
+    } else {
+      showModalBottomSheet(
+        context: context, 
+        isScrollControlled: true,
+        constraints: BoxConstraints(
+          maxHeight: MediaQuery.of(context).size.height * 0.62
+        ),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(20),
+            topRight: Radius.circular(20)
+          )
+        ),
+        builder: (_) => SeasonDetailsWidget(
+          seasonId: id,
+          seasonNumber: season.toString(),
+          mobileView: mobileView,
+        )
+      );
+    }
   }
 
 }
