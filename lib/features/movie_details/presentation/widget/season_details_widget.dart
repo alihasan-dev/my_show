@@ -2,25 +2,26 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import '../../../../features/movie_details/presentation/widget/episode_details_widget.dart';
+import '../../domain/entities/season_details_entity.dart';
 import '../../../../core/widgets/movie_text.dart';
 import '../../../../core/constants/movie_colors.dart';
 import '../../../../core/utils/app_extension_method.dart';
 import '../../../../core/widgets/movie_image_widget.dart';
 import '../../../../features/movie_details/presentation/widget/movie_action_widget.dart';
 import '../../../../features/movie_details/presentation/widget/season_details_shimmer.dart';
+import '../../../../features/movie_details/presentation/widget/episode_details_widget.dart';
 import '../../../../features/movie_details/presentation/provider/season_details_provider.dart';
 import '../../../../features/movie_details/presentation/provider/params/session_details_param.dart';
-import '../../domain/entities/season_details_entity.dart';
-
 class SeasonDetailsWidget extends HookConsumerWidget {
   
   final String seasonId;
   final String seasonNumber;
+  final bool mobileView;
   
   const new({
     required this.seasonId,
     required this.seasonNumber,
+    this.mobileView = true,
     super.key
   });
 
@@ -51,7 +52,7 @@ class SeasonDetailsWidget extends HookConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          SizedBox(height: 8),
+          SizedBox(height: mobileView ? 8 : 10),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -81,6 +82,7 @@ class SeasonDetailsWidget extends HookConsumerWidget {
                   shrinkWrap: true,
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   children: [
+                    SizedBox(height: mobileView ? 0 : 2),
                     Row(
                       spacing:8,
                       children: [
@@ -130,9 +132,7 @@ class SeasonDetailsWidget extends HookConsumerWidget {
                           final episodeItem = (data.episodes ?? [])[index];
                           return InkWell(
                             onTap: () => showEpisodeDetailsDialog(
-                              context, 
-                              // episode: episodeItem.episodeNumber,
-                              // episodeName: episodeItem.name
+                              context,
                               episodeItem
                             ),
                             borderRadius: BorderRadius.circular(8),

@@ -494,7 +494,11 @@ class MovieDetailsScreen extends HookConsumerWidget {
                                   itemBuilder: (_, subIndex) {
                                     final item = (movieData.seasons ?? [])[(movieData.seasons ?? []).length - 1 - subIndex];
                                     return InkWell(
-                                      onTap: () => showSeasonDetailsDialog(context, season: item.seasonNumber),
+                                      onTap: () => showSeasonDetailsDialog(
+                                        context, 
+                                        season: item.seasonNumber,
+                                        mobileView: mobileView
+                                      ),
                                       borderRadius: BorderRadius.circular(8),
                                       child: Container(
                                         height: double.maxFinite,
@@ -891,7 +895,7 @@ class MovieDetailsScreen extends HookConsumerWidget {
     );
   }
 
-  Future<void> showSeasonDetailsDialog(BuildContext context, {int? season}) async {
+  Future<void> showSeasonDetailsDialog(BuildContext context, {int? season, bool mobileView = true}) async {
     if (id.isBlank || (season ?? -1).isNegative || !context.mounted) return;
     if (kIsWeb || kIsWasm) {
       showGeneralDialog(
@@ -909,6 +913,7 @@ class MovieDetailsScreen extends HookConsumerWidget {
               child: SeasonDetailsWidget(
                 seasonId: id,
                 seasonNumber: season.toString(),
+                mobileView: mobileView,
               ),
             ),
           ),
@@ -930,6 +935,7 @@ class MovieDetailsScreen extends HookConsumerWidget {
         builder: (_) => SeasonDetailsWidget(
           seasonId: id,
           seasonNumber: season.toString(),
+          mobileView: mobileView,
         )
       );
     }
