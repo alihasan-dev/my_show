@@ -13,6 +13,7 @@ class MovieTvSearchWidget extends StatelessWidget {
   final String overview;
   final int maxLine;
   final double height;
+  final double? voteAverage;
 
   const MovieTvSearchWidget({
     super.key,
@@ -24,6 +25,7 @@ class MovieTvSearchWidget extends StatelessWidget {
     this.overview = '',
     this.maxLine = 4,
     this.height = 140,
+    this.voteAverage
   });
 
   @override
@@ -72,11 +74,35 @@ class MovieTvSearchWidget extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                     ),
                     const SizedBox(height: 4),
-                    MovieText(
-                      title: releaseDate.formatDOB(hideYrs: hideYrs),
-                      style: theme.textTheme.labelMedium?.copyWith(
-                        color: MovieColors.grey
-                      ),
+                    Row(
+                      children: [
+                        if ((voteAverage ?? 0.0) > 0.0) ...[
+                          Icon(Icons.star, color: MovieColors.primaryColor, size: 12), 
+                          MovieText(
+                            title: ' ${voteAverage!.toStringAsFixed(1)}',
+                            style: theme.textTheme.labelMedium?.copyWith(
+                              color: MovieColors.grey,
+                            ),
+                          ),
+                          if (!releaseDate.isBlank) ...[
+                            MovieText(
+                              title: ' • ',
+                              style: theme.textTheme.labelSmall?.copyWith(
+                                color: MovieColors.grey.withValues(alpha: 0.6),
+                                fontSize: 11
+                              ),
+                            ),
+                          ]
+                        ],
+                        if (!releaseDate.isBlank) ...[
+                          MovieText(
+                            title: releaseDate.formatDOB(hideYrs: hideYrs),
+                            style: theme.textTheme.labelMedium?.copyWith(
+                              color: MovieColors.grey,
+                            ),
+                          ),
+                        ],
+                      ]
                     ),
                     const SizedBox(height: 10),
                     Expanded(
