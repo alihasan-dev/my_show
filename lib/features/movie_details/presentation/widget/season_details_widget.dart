@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:my_show/core/utils/app_enums.dart';
 import '../../domain/entities/season_details_entity.dart';
 import '../../../../core/widgets/movie_text.dart';
 import '../../../../core/constants/movie_colors.dart';
@@ -82,7 +83,7 @@ class SeasonDetailsWidget extends HookConsumerWidget {
                   shrinkWrap: true,
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   children: [
-                    SizedBox(height: mobileView ? 0 : 2),
+                    SizedBox(height: mobileView ? 2 : 2),
                     Row(
                       spacing:8,
                       children: [
@@ -280,7 +281,7 @@ class SeasonDetailsWidget extends HookConsumerWidget {
     );
   }
 
-  Future<void> showEpisodeDetailsDialog(BuildContext context, EpisodeEntity? episodeDetails) async {
+  Future<void> showEpisodeDetailsDialog(BuildContext context, EpisodeEntity? episodeDetails, {ScreenType screenType = ScreenType.mobile}) async {
     if (
       seasonId.isBlank || 
       seasonNumber.isBlank || 
@@ -290,7 +291,7 @@ class SeasonDetailsWidget extends HookConsumerWidget {
     ) {
       return;
     }
-    if (kIsWeb || kIsWasm) {
+    if (!mobileView) {
       showGeneralDialog(
         context: context, 
         barrierDismissible: true,
@@ -307,6 +308,7 @@ class SeasonDetailsWidget extends HookConsumerWidget {
                 seasonId: seasonId,
                 seasonNumber: seasonNumber,
                 episodeDetails: episodeDetails,
+                mobileView: mobileView,
               )
             ),
           ),
@@ -329,6 +331,7 @@ class SeasonDetailsWidget extends HookConsumerWidget {
           seasonId: seasonId,
           seasonNumber: seasonNumber,
           episodeDetails: episodeDetails,
+          mobileView: mobileView,
         )
       );
     }

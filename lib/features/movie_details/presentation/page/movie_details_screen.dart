@@ -133,7 +133,6 @@ class MovieDetailsScreen extends HookConsumerWidget {
           builder: (context, constraints) {
             final screenType = constraints.maxWidth.screenType;
             final mobileView = screenType == ScreenType.mobile;
-            // return MovieDetailsShimmer(screenType: screenType);
             return movieDetails.when(
               data: (data) {
                 final movieData = data;
@@ -320,7 +319,7 @@ class MovieDetailsScreen extends HookConsumerWidget {
                                                 icon: Icons.movie_outlined,
                                                 label: AppStrings.watchProvider,
                                                 onTap: () {
-                                                  if (kIsWeb || kIsWasm) {
+                                                  if (screenType != ScreenType.mobile) {
                                                     showDialog(
                                                       context: context,
                                                       barrierColor: MovieColors.transparent,
@@ -784,7 +783,7 @@ class MovieDetailsScreen extends HookConsumerWidget {
                                 itemCount: recommendedMovieList.length,
                                 separatorBuilder: (_, _) => SizedBox(
                                   width: screenType == ScreenType.mobile
-                                  ? 4
+                                  ? 2.5
                                   : 12
                                 ),
                                 itemBuilder: (_, index) {
@@ -825,7 +824,7 @@ class MovieDetailsScreen extends HookConsumerWidget {
                                 itemCount: movieVideoList.length,
                                 separatorBuilder: (_, _) => SizedBox(
                                   width: screenType == ScreenType.mobile
-                                  ? 4
+                                  ? 2.5
                                   : 12
                                 ),
                                 itemBuilder: (_, index) {

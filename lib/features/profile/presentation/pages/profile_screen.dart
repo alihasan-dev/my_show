@@ -134,7 +134,7 @@ class ProfileScreen extends HookConsumerWidget {
                                 profileData: data,
                               ),
                               const SizedBox(height: 12),
-                              LabeChipWidget(
+                              LabelChipWidget(
                                 icon: Icons.location_pin,
                                 label: data.birthPlace ?? '',
                               ),
@@ -434,7 +434,8 @@ class ProfileScreen extends HookConsumerWidget {
                                           scrollDirection: Axis.horizontal,
                                           itemCount: combinedCastCredit[index].castCrewEntity.length,
                                           padding: EdgeInsets.zero,
-                                          separatorBuilder: (_, _) => SizedBox(width: screenType == ScreenType.mobile
+                                          separatorBuilder: (_, _) => SizedBox(
+                                            width: screenType == ScreenType.mobile
                                             ? AppUtils.cardGapHeightMobile
                                             : 8
                                           ),
@@ -451,7 +452,11 @@ class ProfileScreen extends HookConsumerWidget {
                                               borderRadius: BorderRadius.circular(8),
                                               child: Container(
                                                 height: double.maxFinite,
-                                                margin: EdgeInsets.symmetric(vertical: 4),
+                                                margin: EdgeInsets.symmetric(
+                                                  vertical: screenType == ScreenType.mobile
+                                                  ? 2
+                                                  : 4
+                                                ),
                                                 width: 320,
                                                 decoration: BoxDecoration(
                                                   borderRadius: BorderRadius.circular(8),
@@ -775,7 +780,7 @@ class ProfileWidgetWeb extends HookConsumerWidget {
                 profileData: profileData,
               ),
               const SizedBox(height: 12),
-              LabeChipWidget(
+              LabelChipWidget(
                 icon: Icons.location_pin,
                 label: profileData.birthPlace ?? '',
               ),
