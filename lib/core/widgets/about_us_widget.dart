@@ -1,9 +1,12 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../utils/package_info_provider.dart';
 import '../../core/constants/app_strings.dart';
 import '../../core/constants/movie_colors.dart';
+import '../../core/utils/app_extension_method.dart';
 import '../../core/widgets/movie_image_widget.dart';
-class AboutScreen extends StatelessWidget {
+class AboutScreen extends HookConsumerWidget {
 
   const AboutScreen({super.key});
 
@@ -13,7 +16,9 @@ class AboutScreen extends StatelessWidget {
   static Color white = MovieColors.white.withValues(alpha: 0.8);
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final packageInfo = ref.watch(packageInfoProvider);
+    final versionNumber = packageInfo.asData?.value.version;
     return AlertDialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       insetPadding: const EdgeInsets.all(16),
@@ -29,7 +34,11 @@ class AboutScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              _buildHeader(),
+              _buildHeader(
+                versionNumber: (versionNumber ?? '').isBlank
+                ? ''
+                : versionNumber ?? ' '
+              ),
               const SizedBox(height: 18),
               _buildDivider(),
               const SizedBox(height: 16),
@@ -66,7 +75,9 @@ class AboutScreen extends StatelessWidget {
     }
   }
 
-  Widget _buildHeader() {
+  Widget _buildHeader({
+    String versionNumber = ''
+  }) {
     return Row(
       children: [
         Container(
@@ -108,26 +119,28 @@ class AboutScreen extends StatelessWidget {
           ),
         ),
 
-        Container(
-          padding: const EdgeInsets.symmetric(
-            horizontal: 10,
-            vertical: 5,
-          ),
-          decoration: BoxDecoration(
-            color: MovieColors.greenAccent.withValues(alpha: 0.1),
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: _border),
-          ),
-          child: Text(
-            'v1.0.0',
-            // 'v$version${buildNumber != null ? '+$buildNumber' : ''}',
-            style: const TextStyle(
-              color: MovieColors.greenAccent,
-              fontSize: 12,
-              fontWeight: FontWeight.w500,
+        if (!versionNumber.isBlank) ...[
+          Container(
+            padding: const EdgeInsets.symmetric(
+              horizontal: 10,
+              vertical: 5,
             ),
-          ),
-        ),
+            decoration: BoxDecoration(
+              color: MovieColors.greenAccent.withValues(alpha: 0.1),
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(color: _border),
+            ),
+            child: Text(
+              'v$versionNumber',
+              // 'v$version${buildNumber != null ? '+$buildNumber' : ''}',
+              style: const TextStyle(
+                color: MovieColors.greenAccent,
+                fontSize: 12,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+          )
+        ]
       ],
     );
   }

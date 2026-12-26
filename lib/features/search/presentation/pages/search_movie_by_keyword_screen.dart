@@ -68,7 +68,7 @@ class SearchMovieByKeywordScreen extends HookConsumerWidget {
               controller: searchQueryController,
               onChanged: (value) => ref.read(searchMovieKeywordProvider(queryKey).notifier).search(query: value),
               decoration: InputDecoration.collapsed(
-                hintText: 'Search',
+                hintText: AppStrings.search,
                 hintStyle: TextStyle(
                   fontSize: 18,
                   color: MovieColors.grey
@@ -138,6 +138,7 @@ class SearchMovieByKeywordScreen extends HookConsumerWidget {
                       title: movie.title ?? movie.name ?? '',
                       releaseDate: movie.releaseDate ?? '',
                       overview: movie.overview ?? '',
+                      voteAverage: movie.voteAverage,
                     );
                   }
                 );

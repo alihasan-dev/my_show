@@ -271,6 +271,7 @@ class MultiSearchScreen extends HookConsumerWidget {
                                             title: item.title ?? movie.name ?? '',
                                             releaseDate: item.releaseDate ?? '',
                                             overview: item.overview ?? '',
+                                            voteAverage: item.voteAverage,
                                           );
                                         },
                                       ),
@@ -302,6 +303,7 @@ class MultiSearchScreen extends HookConsumerWidget {
                               title: movie.title ?? movie.name ?? '',
                               releaseDate: movie.releaseDate ?? '',
                               overview: movie.overview ?? '',
+                              voteAverage: movie.voteAverage
                             );
                           }
                         ),

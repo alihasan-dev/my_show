@@ -34,7 +34,7 @@ class RatingReleaseYearWidget extends HookConsumerWidget {
             children: [
               Icon(Icons.star, color: MovieColors.primaryColor, size: 14), 
               MovieText(
-                title: ' ${movieData.voteAverage!.toStringAsFixed(1)}',
+                title: ' ${movieData.voteAverage!.formatVoteAverage}',
                 style: textTheme.labelMedium?.copyWith(
                   color: MovieColors.grey
                 ),

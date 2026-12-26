@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../constants/movie_colors.dart';
 import '../../core/utils/app_extension_method.dart';
-class LabeChipWidget extends StatelessWidget {
+class LabelChipWidget extends StatelessWidget {
 
   final IconData icon;
   final String label;
@@ -21,7 +21,7 @@ class LabeChipWidget extends StatelessWidget {
       onTap: onTap,
       child: Container(
         padding: EdgeInsets.symmetric(
-          horizontal: 12,
+          horizontal: 10,
           vertical: 6
         ),
         decoration: ShapeDecoration(
@@ -35,7 +35,7 @@ class LabeChipWidget extends StatelessWidget {
             Icon(
               icon,
               color: MovieColors.white.withValues(alpha: 0.7),
-              size: 20,
+              size: 18.5,
             ),
             const SizedBox(height: 5),
             Text(

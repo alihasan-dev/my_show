@@ -2,25 +2,27 @@ import 'package:flutter/foundation.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import '../../domain/entities/season_details_entity.dart';
 import '../../../../core/routes/app_routes.dart';
-import '../../../../core/widgets/movie_cast_banner.dart';
 import '../../../../core/widgets/movie_text.dart';
+import '../../../../core/constants/app_strings.dart';
 import '../../../../core/constants/movie_colors.dart';
+import '../../../../core/widgets/movie_cast_banner.dart';
 import '../../../../core/utils/app_extension_method.dart';
 import '../../../../core/widgets/movie_image_widget.dart';
 import '../../../../features/movie_details/presentation/widget/movie_action_widget.dart';
-import '../../domain/entities/season_details_entity.dart';
-
 class EpisodeDetailsWidget extends HookConsumerWidget {
   
   final String seasonId;
   final String seasonNumber;
   final EpisodeEntity episodeDetails;
+  final bool mobileView;
   
   const new({
     required this.seasonId,
     required this.seasonNumber,
     required this.episodeDetails,
+    this.mobileView = true,
     super.key
   });
 
@@ -29,7 +31,6 @@ class EpisodeDetailsWidget extends HookConsumerWidget {
     final theme = Theme.of(context).textTheme;
     final guestStarList = episodeDetails.guestStars ?? [];
     // final episodeDetails = ref.watch(episodeDetailsProvider);
-
     // useEffect(() {
     //   WidgetsBinding.instance.addPostFrameCallback((_) {
     //     final param = EpisodeDetailsParam(
@@ -122,7 +123,7 @@ class EpisodeDetailsWidget extends HookConsumerWidget {
                     ],
                     if ((episodeDetails.voteAverage ?? 0.0) > 0.0) ...[
                       MovieActionWidget(
-                        label: episodeDetails.voteAverage!.toStringAsFixed(1), 
+                        label: episodeDetails.voteAverage!.formatVoteAverage, 
                         icon: Icons.star,
                         iconColor: MovieColors.primaryColor,
                         iconSize: 16,
@@ -143,7 +144,7 @@ class EpisodeDetailsWidget extends HookConsumerWidget {
                 SizedBox(height: 14),
                 if (guestStarList.isNotEmpty) ...[
                   MovieText(
-                    title: 'Guest Stars',
+                    title: AppStrings.guestStar,
                     style: theme.titleMedium?.copyWith(
                       color: MovieColors.textPrimary,
                       fontSize: 16,
@@ -152,12 +153,16 @@ class EpisodeDetailsWidget extends HookConsumerWidget {
                   ),
                   const SizedBox(height: 8),
                   SizedBox(
-                    height: 216,
+                    height: mobileView
+                    ? 215
+                    : 230,
                     child: ListView.separated(
                       scrollDirection: Axis.horizontal,
                       itemCount: guestStarList.length,
                       separatorBuilder: (_, _) => SizedBox(
-                        width: 4
+                        width: mobileView
+                        ? 2.5
+                        : 4
                       ),
                       itemBuilder: (_, index) {
                         final cast = guestStarList[index];
@@ -173,8 +178,12 @@ class EpisodeDetailsWidget extends HookConsumerWidget {
                           title: cast.name ?? '',
                           subTitle: cast.character ?? '',
                           radius: 6,
-                          height: 130,
-                          width: 80,
+                          height: mobileView
+                          ? 130
+                          : 145,
+                          width: mobileView
+                          ? 80
+                          : 95,
                           titleFontSize: 11,
                           subTitleFontSize: 9,
                         );

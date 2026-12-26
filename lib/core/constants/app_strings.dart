@@ -44,6 +44,7 @@ class AppStrings {
   static const String favourite = 'Favourite';
   static const String watchlist = 'Watchlist';
   static const String review = 'Review';
+  static const String guestStar = 'Guest Stars';
 
   static const String overview = 'Overview';
   static const String cast = 'Cast';
@@ -111,5 +112,6 @@ class AppStrings {
     'Try "Joaquin Phoenix", "Joker"...',
   ];
 
+  static const List<String> combinedCreditLabelList = ['All', 'Tv', 'Movie'];
   
 }

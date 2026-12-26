@@ -87,6 +87,23 @@ extension NumExtensionUtils on num {
     return ScreenType.largeDesktop;
   }
 
+  String get formatVoteAverage {
+    try {
+      var vote = this;
+      // Check if the number has no decimal part (e.g., 4.0)
+      ///as per IMDb showing trailing zero
+      // if (vote % 1 == 0) {
+      //   return vote.toInt().toString();
+      // }
+
+      // Otherwise, return the decimal value (e.g., 5.6)
+      // Using toStringAsFixed(1) ensures 5.678 becomes "5.7"
+      return vote.toStringAsFixed(1); 
+    } catch (e) {
+      return '';
+    }
+  }
+
 }
 
 extension StringExtensionUtils on String {

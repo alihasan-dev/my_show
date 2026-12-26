@@ -319,7 +319,7 @@ class MovieDetailsScreen extends HookConsumerWidget {
                                                 icon: Icons.movie_outlined,
                                                 label: AppStrings.watchProvider,
                                                 onTap: () {
-                                                  if (kIsWeb || kIsWasm) {
+                                                  if (screenType != ScreenType.mobile) {
                                                     showDialog(
                                                       context: context,
                                                       barrierColor: MovieColors.transparent,
@@ -406,13 +406,15 @@ class MovieDetailsScreen extends HookConsumerWidget {
                               ),
                               const SizedBox(height: 8),
                               SizedBox(
-                                height: 236,
+                                height: screenType == ScreenType.mobile
+                                ? 236
+                                : 251,
                                 child: ListView.separated(
                                   scrollDirection: Axis.horizontal,
                                   itemCount: movieCastList.length,
-                                  separatorBuilder: (_,_) => SizedBox(
+                                  separatorBuilder: (_, _) => SizedBox(
                                     width: screenType == ScreenType.mobile
-                                    ? 4
+                                    ? 2.5
                                     : 12
                                   ),
                                   itemBuilder: (context, index) {
@@ -426,6 +428,12 @@ class MovieDetailsScreen extends HookConsumerWidget {
                                         AppRoutes.profile,
                                         queryParameters: {'userId': '${cast.id}'}
                                       ),
+                                      width: screenType == ScreenType.mobile
+                                      ? 100
+                                      : 115,
+                                      height: screenType == ScreenType.mobile
+                                      ? 150
+                                      : 165,
                                     );
                                   },
                                 ),
@@ -442,13 +450,15 @@ class MovieDetailsScreen extends HookConsumerWidget {
                               ),
                               const SizedBox(height: 10),
                               SizedBox(
-                                height: 236,
+                                height: screenType == ScreenType.mobile
+                                ? 236
+                                : 251,
                                 child: ListView.separated(
                                   scrollDirection: Axis.horizontal,
                                   itemCount: movieCrewList.length,
                                   separatorBuilder: (_, _) => SizedBox(
                                     width: screenType == ScreenType.mobile
-                                    ? 4
+                                    ? 2.5
                                     : 12
                                   ),
                                   itemBuilder: (_, index) {
@@ -465,6 +475,12 @@ class MovieDetailsScreen extends HookConsumerWidget {
                                       title: cast.name ?? '',
                                       subTitle: cast.job ?? '',
                                       radius: 6,
+                                      width: screenType == ScreenType.mobile
+                                      ? 100
+                                      : 115,
+                                      height: screenType == ScreenType.mobile
+                                      ? 150
+                                      : 165,
                                     );
                                   },
                                 ),
@@ -497,7 +513,8 @@ class MovieDetailsScreen extends HookConsumerWidget {
                                       onTap: () => showSeasonDetailsDialog(
                                         context, 
                                         season: item.seasonNumber,
-                                        mobileView: mobileView
+                                        mobileView: mobileView,
+                                        screenType: screenType
                                       ),
                                       borderRadius: BorderRadius.circular(8),
                                       child: Container(
@@ -550,7 +567,7 @@ class MovieDetailsScreen extends HookConsumerWidget {
                                                           if ((item.voteAverage ?? 0.0) > 0.0) ...[
                                                             Icon(Icons.star, color: MovieColors.primaryColor, size: 14), 
                                                             MovieText(
-                                                              title: ' ${item.voteAverage!.toStringAsFixed(1)}',
+                                                              title: ' ${item.voteAverage!.formatVoteAverage}',
                                                               style: theme.labelMedium?.copyWith(
                                                                 color: MovieColors.grey
                                                               ),
@@ -588,12 +605,15 @@ class MovieDetailsScreen extends HookConsumerWidget {
                                                     Expanded(
                                                       child: MovieText(
                                                         title: (item.overview ?? '').isBlank
-                                                        ? '-'
+                                                        ? 'Overview not available'
                                                         : item.overview ?? '',
                                                         overflow: TextOverflow.ellipsis,
                                                         maxLine: 1,
                                                         style: theme.labelMedium?.copyWith(
-                                                          color: MovieColors.grey
+                                                          color: MovieColors.grey,
+                                                          fontStyle: (item.overview ?? '').isBlank
+                                                          ? FontStyle.italic
+                                                          : FontStyle.normal
                                                         ),
                                                       ),
                                                     ),
@@ -608,7 +628,7 @@ class MovieDetailsScreen extends HookConsumerWidget {
                                   },
                                 ),
                               ),
-                              const SizedBox(height: 20),
+                              const SizedBox(height: 30),
                             ],
                             MovieText(
                               title: AppStrings.additionalInfo,
@@ -745,7 +765,7 @@ class MovieDetailsScreen extends HookConsumerWidget {
                               )
                             : MovieText(title: AppStrings.noKeywordsFound),
                             ////recommendations
-                            SizedBox(height: mobileView ? 20 : 30),
+                            SizedBox(height: mobileView ? 24 : 30),
                             MovieText(
                               title: AppStrings.recommendations,
                               style: theme.titleMedium?.copyWith(
@@ -763,7 +783,7 @@ class MovieDetailsScreen extends HookConsumerWidget {
                                 itemCount: recommendedMovieList.length,
                                 separatorBuilder: (_, _) => SizedBox(
                                   width: screenType == ScreenType.mobile
-                                  ? 4
+                                  ? 2.5
                                   : 12
                                 ),
                                 itemBuilder: (_, index) {
@@ -804,7 +824,7 @@ class MovieDetailsScreen extends HookConsumerWidget {
                                 itemCount: movieVideoList.length,
                                 separatorBuilder: (_, _) => SizedBox(
                                   width: screenType == ScreenType.mobile
-                                  ? 4
+                                  ? 2.5
                                   : 12
                                 ),
                                 itemBuilder: (_, index) {
@@ -895,9 +915,9 @@ class MovieDetailsScreen extends HookConsumerWidget {
     );
   }
 
-  Future<void> showSeasonDetailsDialog(BuildContext context, {int? season, bool mobileView = true}) async {
+  Future<void> showSeasonDetailsDialog(BuildContext context, {int? season, bool mobileView = true, ScreenType screenType = ScreenType.mobile}) async {
     if (id.isBlank || (season ?? -1).isNegative || !context.mounted) return;
-    if (kIsWeb || kIsWasm) {
+    if (screenType != ScreenType.mobile) {
       showGeneralDialog(
         context: context, 
         barrierDismissible: true,
@@ -936,7 +956,7 @@ class MovieDetailsScreen extends HookConsumerWidget {
           seasonId: id,
           seasonNumber: season.toString(),
           mobileView: mobileView,
-        )
+        ),
       );
     }
   }

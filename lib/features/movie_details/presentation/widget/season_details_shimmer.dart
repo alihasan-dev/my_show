@@ -47,7 +47,7 @@ class SeasonDetailsShimmer extends StatelessWidget {
 
   Widget get _buildMetadata {
     return Wrap(
-      spacing: 10,
+      spacing: 8,
       runSpacing: 10,
       children: [
         _metadataPlaceholder,
@@ -59,8 +59,8 @@ class SeasonDetailsShimmer extends StatelessWidget {
 
   Widget get _metadataPlaceholder {
     return Container(
-      width: 110,
-      height: 36,
+      width: 92,
+      height: 32,
       decoration: ShapeDecoration(
         color: _cardColor,
         shape: StadiumBorder(),

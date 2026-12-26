@@ -59,14 +59,36 @@ class MovieDetailsShimmer extends StatelessWidget {
                           const SizedBox(height: 8),
                           Container(
                             height: 16,
-                            width: width * 0.3,
+                            width: width * 0.2,
+                            color: Color(0xFF2C2C2C),
+                          ),
+                          const SizedBox(height: 8),
+                          Container(
+                            height: 14,
+                            width: width * 0.2,
                             color: Color(0xFF2C2C2C),
                           ),
                           const SizedBox(height: 12),
-                          Container(
-                            height: 14,
-                            width: 60,
-                            color: Color(0xFF2C2C2C),
+                          SizedBox(
+                            height: 35,
+                            child: ListView(
+                              scrollDirection: Axis.horizontal,
+                              shrinkWrap: true,
+                              children: List.generate(
+                                3, 
+                                (_) {
+                                  return Container(
+                                    height: 34,
+                                    width: 90,
+                                    margin: EdgeInsets.only(right: 6),
+                                    decoration: ShapeDecoration(
+                                      shape: StadiumBorder(),
+                                      color: Color(0xFF2C2C2C),
+                                    )
+                                  );
+                                },
+                              ),
+                            ),
                           ),
                         ],
                       ),
@@ -125,7 +147,7 @@ class MovieDetailsShimmer extends StatelessWidget {
                 itemCount: 15,
                 separatorBuilder: (_,_) => SizedBox(
                   width: screenType == ScreenType.mobile
-                  ? 4
+                  ? 2.5
                   : 12
                 ),
                 itemBuilder: (context, index) => Column(
@@ -136,7 +158,7 @@ class MovieDetailsShimmer extends StatelessWidget {
                       width: 100,
                       decoration: BoxDecoration(
                         color: Color(0xFF2C2C2C),
-                        borderRadius: BorderRadius.circular(8),
+                        borderRadius: BorderRadius.circular(6),
                       ),
                     ),
                     const SizedBox(height: 8),
@@ -170,7 +192,7 @@ class MovieDetailsShimmer extends StatelessWidget {
                 itemCount: 15,
                 separatorBuilder: (_,_) => SizedBox(
                   width: screenType == ScreenType.mobile
-                  ? 4
+                  ? 2.5
                   : 12
                 ),
                 itemBuilder: (context, index) => Column(
