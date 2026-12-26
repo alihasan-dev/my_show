@@ -111,5 +111,6 @@ class AppStrings {
     'Try "Joaquin Phoenix", "Joker"...',
   ];
 
+  static const List<String> combinedCreditLabelList = ['All', 'Tv', 'Movie'];
   
 }

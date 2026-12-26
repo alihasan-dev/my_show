@@ -136,7 +136,7 @@ class MovieDetailsShimmer extends StatelessWidget {
                       width: 100,
                       decoration: BoxDecoration(
                         color: Color(0xFF2C2C2C),
-                        borderRadius: BorderRadius.circular(8),
+                        borderRadius: BorderRadius.circular(6),
                       ),
                     ),
                     const SizedBox(height: 8),

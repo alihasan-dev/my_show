@@ -78,7 +78,7 @@ class ProfileScreen extends HookConsumerWidget {
       return null;
     }, [userId]);
 
-    final combinedCreditLabelList = ['All', 'Tv', 'Movie'];
+    // final combinedCreditLabelList = ['All', 'Tv', 'Movie'];
 
     return Scaffold(
       body: SafeArea(
@@ -120,6 +120,28 @@ class ProfileScreen extends HookConsumerWidget {
                                   fontSize: 20,
                                   color: MovieColors.textPrimary,
                                 ),
+                              ),
+                              ////new changes
+                              const SizedBox(height: 12),
+                              MovieText(
+                                title: '${data.gender!.parseGender} - ${data.knownFor ?? ''}',
+                                style: theme.labelMedium?.copyWith(
+                                  color: MovieColors.grey
+                                ),
+                              ),
+                              const SizedBox(height: 8),
+                              ProfileAgeWidget(
+                                profileData: data,
+                              ),
+                              const SizedBox(height: 12),
+                              LabeChipWidget(
+                                icon: Icons.location_pin,
+                                label: data.birthPlace ?? '',
+                              ),
+                              const SizedBox(height: 12),
+                              ProfileIdWidget(
+                                webpage: data.homepage,
+                                externalIds: externalIds,
                               ),
                               SizedBox(height: 12),
                               if (!(data.biography ?? '').isBlank) ...[
@@ -164,13 +186,15 @@ class ProfileScreen extends HookConsumerWidget {
                               ),
                               SizedBox(height: 10),
                               SizedBox(
-                                height: 230,
+                                height: screenType == ScreenType.mobile
+                                ? 230
+                                : 245,
                                 child: ListView.separated(
                                   scrollDirection: Axis.horizontal,
                                   itemCount: creditMovieList.length,
                                   separatorBuilder: (_, _) => SizedBox(
                                     width: screenType == ScreenType.mobile
-                                    ? 4
+                                    ? 2.5
                                     : 12
                                   ),
                                   itemBuilder: (_, index) {
@@ -187,6 +211,12 @@ class ProfileScreen extends HookConsumerWidget {
                                       subTitle: cast.character ?? '',
                                       imagePath: (cast.posterPath ?? '').generateImageURL,
                                       radius: 6,
+                                      width: screenType == ScreenType.mobile
+                                      ? 100
+                                      : 115,
+                                      height: screenType == ScreenType.mobile
+                                      ? 150
+                                      : 165,
                                     );
                                   },
                                 ),
@@ -204,13 +234,15 @@ class ProfileScreen extends HookConsumerWidget {
                               ),
                               SizedBox(height: 10),
                               SizedBox(
-                                height: 230,
+                                height: screenType == ScreenType.mobile
+                                ? 230
+                                : 245,
                                 child: ListView.separated(
                                   scrollDirection: Axis.horizontal,
                                   itemCount: creditTvList.length,
                                   separatorBuilder: (_, _) => SizedBox(
                                     width: screenType == ScreenType.mobile
-                                    ? 4
+                                    ? 2.6
                                     : 12
                                   ),
                                   itemBuilder: (_, index) {
@@ -227,6 +259,12 @@ class ProfileScreen extends HookConsumerWidget {
                                       subTitle: cast.character ?? '',
                                       imagePath: (cast.posterPath ?? '').generateImageURL,
                                       radius: 6,
+                                      width: screenType == ScreenType.mobile
+                                      ? 100
+                                      : 115,
+                                      height: screenType == ScreenType.mobile
+                                      ? 150
+                                      : 165,
                                     );
                                   },
                                 ),
@@ -247,7 +285,7 @@ class ProfileScreen extends HookConsumerWidget {
                                     ),
                                   ),
                                   Container(
-                                    width: 181,
+                                    width: 178,
                                     decoration: BoxDecoration(
                                       color: MovieColors.grey.withValues(alpha: 0.1),
                                       border: Border.all(width: 0.5, color: MovieColors.grey.withValues(alpha: 0.4)),
@@ -261,11 +299,11 @@ class ProfileScreen extends HookConsumerWidget {
                                           left: selectedPos.value == 0
                                           ? 0
                                           : selectedPos.value == 1
-                                            ? 60
-                                            : 120,
+                                            ? 58
+                                            : 118,
                                           child: Container(
-                                            width: 60,
-                                            height: 30,
+                                            width: 58,
+                                            height: 28,
                                             padding: EdgeInsets.symmetric(vertical: 4),
                                             alignment: Alignment.center,
                                             decoration: BoxDecoration(
@@ -276,12 +314,12 @@ class ProfileScreen extends HookConsumerWidget {
                                         ),
                                         Row(
                                           children: List.generate(
-                                            combinedCreditLabelList.length,
+                                            AppStrings.combinedCreditLabelList.length,
                                             (index) {
-                                              final item = combinedCreditLabelList[index];
+                                              final item = AppStrings.combinedCreditLabelList[index];
                                               return SizedBox(
-                                                width: 60,
-                                                height: 30,
+                                                width: 58,
+                                                height: 28,
                                                 child: InkWell(
                                                   onTap: () {
                                                     selectedPos.value = index;
@@ -302,7 +340,10 @@ class ProfileScreen extends HookConsumerWidget {
                                                         color: selectedPos.value == index
                                                         ?MovieColors.black
                                                         :MovieColors.grey,
-                                                        fontSize: 13
+                                                        fontWeight: selectedPos.value == index
+                                                        ? FontWeight.w600
+                                                        : FontWeight.normal,
+                                                        fontSize: 12
                                                       ),
                                                     ),
                                                   ),
@@ -499,66 +540,69 @@ class ProfileScreen extends HookConsumerWidget {
                                 )
                             ],
                             SizedBox(height: 16),
-                            Container(
-                              decoration: BoxDecoration(
-                                color: MovieColors.grey.withValues(alpha: 0.1),
-                                borderRadius: BorderRadius.circular(10),
-                              ),
-                              child: Theme(
-                                data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
-                                child: ExpansionTile(
-                                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                                  collapsedShape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                                  title: MovieText(
-                                    title: AppStrings.personalInfo,
-                                    style: theme.bodyMedium?.copyWith(
-                                      fontWeight: FontWeight.w600,
-                                      fontSize: 16,
-                                      color: MovieColors.textPrimary,
+                            Offstage(
+                              offstage: true,
+                              child: Container(
+                                decoration: BoxDecoration(
+                                  color: MovieColors.grey.withValues(alpha: 0.1),
+                                  borderRadius: BorderRadius.circular(10),
+                                ),
+                                child: Theme(
+                                  data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+                                  child: ExpansionTile(
+                                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                                    collapsedShape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                                    title: MovieText(
+                                      title: AppStrings.personalInfo,
+                                      style: theme.bodyMedium?.copyWith(
+                                        fontWeight: FontWeight.w600,
+                                        fontSize: 16,
+                                        color: MovieColors.textPrimary,
+                                      ),
                                     ),
-                                  ),
-                                  initiallyExpanded: true,
-                                  tilePadding: EdgeInsets.symmetric(horizontal: 15),
-                                  childrenPadding: EdgeInsets.symmetric(horizontal: 15),
-                                  children: [
-                                    if (!(data.knownFor ?? '').isBlank)
-                                      ProfileInfoTitle(
-                                        title: AppStrings.knownFor,
-                                        value: data.knownFor ?? '',
-                                      ),
-                                    if (data.gender != null)
-                                      ProfileInfoTitle(
-                                        title: AppStrings.gender,
-                                        value: data.gender!.parseGender,
-                                      ),
-                                    if (!(data.birthday ?? '').isBlank)
-                                      ProfileInfoTitle(
-                                        title: AppStrings.birthday,
-                                        value: data.birthday!.formatDOB(
-                                          hideYrs: (data.deathDay ?? '').isNotEmpty,
+                                    initiallyExpanded: true,
+                                    tilePadding: EdgeInsets.symmetric(horizontal: 15),
+                                    childrenPadding: EdgeInsets.symmetric(horizontal: 15),
+                                    children: [
+                                      if (!(data.knownFor ?? '').isBlank)
+                                        ProfileInfoTitle(
+                                          title: AppStrings.knownFor,
+                                          value: data.knownFor ?? '',
                                         ),
-                                      ),
-                                    if (!(data.deathDay ?? '').isBlank)
-                                      ProfileInfoTitle(
-                                        title: AppStrings.dayOfDeath,
-                                        value: data.deathDay!.formatDOB(),
-                                      ),
-                                    if (!(data.birthPlace ?? '').isBlank)
-                                      ProfileInfoTitle(
-                                        title: AppStrings.placeOfBirth,
-                                        value: data.birthPlace ?? '',
-                                      ),
-                                    if ((data.alsoKnownAs ?? []).isNotEmpty)
-                                      ProfileInfoTitle(
-                                        title: AppStrings.alsoKnownAs,
-                                        value: data.alsoKnownAs?.fold('', (previousValue, element) {
-                                          if (previousValue!.toString().isBlank) {
-                                            return element;
-                                          }
-                                          return '${previousValue.toString()}\n$element';
-                                        }) ?? '',
-                                      ),
-                                  ],
+                                      if (data.gender != null)
+                                        ProfileInfoTitle(
+                                          title: AppStrings.gender,
+                                          value: data.gender!.parseGender,
+                                        ),
+                                      if (!(data.birthday ?? '').isBlank)
+                                        ProfileInfoTitle(
+                                          title: AppStrings.birthday,
+                                          value: data.birthday!.formatDOB(
+                                            hideYrs: (data.deathDay ?? '').isNotEmpty,
+                                          ),
+                                        ),
+                                      if (!(data.deathDay ?? '').isBlank)
+                                        ProfileInfoTitle(
+                                          title: AppStrings.dayOfDeath,
+                                          value: data.deathDay!.formatDOB(),
+                                        ),
+                                      if (!(data.birthPlace ?? '').isBlank)
+                                        ProfileInfoTitle(
+                                          title: AppStrings.placeOfBirth,
+                                          value: data.birthPlace ?? '',
+                                        ),
+                                      if ((data.alsoKnownAs ?? []).isNotEmpty)
+                                        ProfileInfoTitle(
+                                          title: AppStrings.alsoKnownAs,
+                                          value: data.alsoKnownAs?.fold('', (previousValue, element) {
+                                            if (previousValue!.toString().isBlank) {
+                                              return element;
+                                            }
+                                            return '${previousValue.toString()}\n$element';
+                                          }) ?? '',
+                                        ),
+                                    ],
+                                  ),
                                 ),
                               ),
                             ),
@@ -607,8 +651,8 @@ class ProfileWidgetWeb extends HookConsumerWidget {
         final horizontalPadding = screenType == ScreenType.mobile
         ? 20.0
         : screenType == ScreenType.tablet
-            ? 20.0
-            : (width * 0.043).clamp(20.0, 30.0);
+          ? 20.0
+          : (width * 0.043).clamp(20.0, 30.0);
 
         final heroHeight = screenType == ScreenType.tablet
         ? 410.0
