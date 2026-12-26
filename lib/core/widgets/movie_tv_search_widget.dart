@@ -79,7 +79,7 @@ class MovieTvSearchWidget extends StatelessWidget {
                         if ((voteAverage ?? 0.0) > 0.0) ...[
                           Icon(Icons.star, color: MovieColors.primaryColor, size: 12), 
                           MovieText(
-                            title: ' ${voteAverage!.toStringAsFixed(1)}',
+                            title: ' ${voteAverage!.formatVoteAverage}',
                             style: theme.textTheme.labelMedium?.copyWith(
                               color: MovieColors.grey,
                             ),

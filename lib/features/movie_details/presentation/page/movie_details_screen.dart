@@ -567,7 +567,7 @@ class MovieDetailsScreen extends HookConsumerWidget {
                                                           if ((item.voteAverage ?? 0.0) > 0.0) ...[
                                                             Icon(Icons.star, color: MovieColors.primaryColor, size: 14), 
                                                             MovieText(
-                                                              title: ' ${item.voteAverage!.toStringAsFixed(1)}',
+                                                              title: ' ${item.voteAverage!.formatVoteAverage}',
                                                               style: theme.labelMedium?.copyWith(
                                                                 color: MovieColors.grey
                                                               ),

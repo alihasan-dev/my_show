@@ -105,7 +105,7 @@ class SeasonDetailsWidget extends HookConsumerWidget {
                         ],
                         if ((data.voteAverage ?? 0.0) > 0.0) ...[
                           MovieActionWidget(
-                            label: data.voteAverage!.toStringAsFixed(1), 
+                            label: data.voteAverage!.formatVoteAverage, 
                             icon: Icons.star,
                             iconColor: MovieColors.primaryColor,
                             iconSize: 16,
@@ -187,7 +187,7 @@ class SeasonDetailsWidget extends HookConsumerWidget {
                                                 if ((episodeItem.voteAverage ?? 0.0) > 0.0) ...[
                                                   Icon(Icons.star, color: MovieColors.primaryColor, size: 12), 
                                                   MovieText(
-                                                    title: ' ${episodeItem.voteAverage!.toStringAsFixed(1)}',
+                                                    title: ' ${episodeItem.voteAverage!.formatVoteAverage}',
                                                     style: theme.labelSmall?.copyWith(
                                                       color: MovieColors.grey,
                                                       fontSize: 11

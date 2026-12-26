@@ -123,7 +123,7 @@ class EpisodeDetailsWidget extends HookConsumerWidget {
                     ],
                     if ((episodeDetails.voteAverage ?? 0.0) > 0.0) ...[
                       MovieActionWidget(
-                        label: episodeDetails.voteAverage!.toStringAsFixed(1), 
+                        label: episodeDetails.voteAverage!.formatVoteAverage, 
                         icon: Icons.star,
                         iconColor: MovieColors.primaryColor,
                         iconSize: 16,
