@@ -1,5 +1,7 @@
 import 'dart:convert';
 import 'dart:developer';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:my_show/core/storage/storage_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class LocalStorage {
@@ -77,3 +79,9 @@ class LocalStorage {
     }
   }
 }
+
+final localStorageProvider = Provider<LocalStorage>((ref) {
+  return LocalStorage(
+    ref.read(sharedPreferencesProvider),
+  );
+});

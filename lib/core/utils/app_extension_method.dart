@@ -35,6 +35,7 @@ extension NumExtensionUtils on num {
   }
 
   String get formattedRating {
+    if (isNegative) return '0';
     return this % 1 == 0
     ? toInt().toString()
     : toString();
